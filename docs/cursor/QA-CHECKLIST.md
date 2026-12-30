@@ -106,8 +106,8 @@ Filled from the local `out/` build on 31 Dec 2026. ✅ means it was actually che
 ## Build & code
 - [x] `npm run lint`, `tsc --noEmit`, and `npm test` (77 tests) pass. Catalog test covers unmapped → casual with the raw tag kept.
 - [x] `PH_MAIN_BUILD=1` `npm run build` passes. Catalog: valid=28338 curated=1919. CPS and reaction stay `status: draft`.
-- [x] Home HTML ceilings are the measurement: 64,177 gzip and 789,564 decoded. Home JS budget stays 137,192. Pull requests still fail over these. A scheduled Publish only warns.
-- [x] Unmapped categories warn in the job summary and open or update one GitHub issue. A failed scheduled Publish opens or updates one GitHub issue.
+- [x] Home HTML measured 64,177 gzip and 789,564 decoded. Ceilings add 5% headroom: 67,386 gzip and 829,043 decoded. Home JS budget stays 137,192. Pull requests fail over HTML and JS budgets. Push, schedule, and workflow_dispatch only warn.
+- [x] Unmapped categories warn in the job summary and open or update one GitHub issue. `Report unmapped categories` uses `continue-on-error: true` so a failed `gh` call cannot block the deploy. A failed scheduled Publish opens or updates one GitHub issue.
 - [x] No new dependency. `sid=LC991` and `ads.txt` were not edited. `data/` is not committed.
 
 ## Not checked here

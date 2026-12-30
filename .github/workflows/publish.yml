@@ -78,6 +78,7 @@ jobs:
 
       - name: Report unmapped categories
         if: always()
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/report-unmapped-categories.mjs
