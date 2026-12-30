@@ -120,3 +120,23 @@ Filled from the local `out/` build on 31 Dec 2026. Preview URL is `https://previ
 - [ ] Full Playwright suite and Lighthouse on this commit. Those run on the pull request / Preview.
 - [ ] VoiceOver or TalkBack on a real phone.
 
+# QA checklist — Number memory fixes (`feat/brain-originals` → `develop`)
+
+Filled from the local `out/` build on 31 Dec 2026. ✅ means it was actually checked.
+
+## Play
+- [x] Pause keeps the game mounted, hidden, and inert. Playwright: hide during the 5-digit show, Continue, still 5 digits and a new number. Hide during recall, Continue, the typed digits stay.
+- [x] Keypad uses click. Tab+Space, a click with no pointer event, and Enter on Delete are covered. Submit stays disabled until every digit is entered.
+- [x] Result keeps `The number was X. You typed Y.` Best and history always include the digit unit.
+- [x] A 16-digit number at 390 px does not overflow. Title, card, and keypad fit in 390×844.
+- [x] With nothing published, `/originals/` is `noindex` and omitted from the sitemap. The home row is omitted rather than shown empty.
+
+## Tests
+- [x] `npm test` 87 passed. `npm run lint` and `tsc --noEmit` pass. Playwright `--workers=1`: 85 passed, 7 skipped. Default parallel workers flaked on the local Python server.
+- [x] Home JS gzip 137,335. Number-memory page JS gzip 138,732 (extra 2,376).
+- [x] Screenshots at 390 and 1440: intro, countdown, show, recall, correct, pause, result.
+
+## Not checked here
+- [ ] Lighthouse. CI on this pull request runs it after `develop` was added to the CI branches.
+- [ ] VoiceOver or TalkBack.
+

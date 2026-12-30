@@ -1,4 +1,4 @@
-import { ORIGINALS } from '@/config/originals';
+import { ORIGINALS, hasPublishedOriginals } from '@/config/originals';
 import { visibleCollections } from '@/config/collections';
 import { HUB_SLUGS } from '@/config/taxonomy';
 import { contentUpdated, isIndexable } from '@/lib/content-gate';
@@ -31,7 +31,9 @@ export function sitemapSets(
       lastmod: contentUpdated('pages', 'new'),
     });
   }
-  pages.push({ loc: absoluteUrl('/originals/'), lastmod: null });
+  if (hasPublishedOriginals()) {
+    pages.push({ loc: absoluteUrl('/originals/'), lastmod: null });
+  }
   for (const game of ORIGINALS) {
     if (isIndexable('originals', game.slug)) {
       pages.push({

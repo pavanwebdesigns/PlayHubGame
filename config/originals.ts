@@ -58,3 +58,7 @@ export function listOriginals(input: { includeDrafts: boolean }): OriginalGame[]
 export function showOriginalDrafts(): boolean {
   return process.env.PH_MAIN_BUILD !== '1';
 }
+
+export function hasPublishedOriginals(): boolean {
+  return ORIGINALS.some((game) => isIndexable('originals', game.slug));
+}

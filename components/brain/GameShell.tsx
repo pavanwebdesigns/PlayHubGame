@@ -12,6 +12,7 @@ import {
 import { buttonClass } from '@/components/ui/Button';
 import { useToast } from '@/components/ui/Toast';
 import type { OriginalGame } from '@/config/originals';
+import { scoreLabel } from '@/lib/brain/number-memory';
 import {
   emptyScores,
   readScores,
@@ -34,7 +35,7 @@ export type GameApi = {
 
 export type ShellContextValue = {
   register: (api: GameApi) => void;
-  onEnded: (score: number, label: string) => void;
+  onEnded: (score: number, label: string, note?: string) => void;
   seed: number;
   paused: boolean;
   playing: boolean;
@@ -48,10 +49,13 @@ export function useGameShell(): ShellContextValue {
   return value;
 }
 
-const BOARD_MIN_HEIGHT = 'min-h-[28rem]';
-
 function freshSeed(): number {
   return Math.floor(Math.random() * 0xffffffff) || 1;
+}
+
+function unitLabel(game: OriginalGame, score: number, fallback: string): string {
+  if (game.slug === 'number-memory') return scoreLabel(score);
+  return fallback;
 }
 
 export function GameShell({
@@ -70,13 +74,20 @@ export function GameShell({
   const [hiddenDuringShow, setHiddenDuringShow] = useState(false);
   const [runSeed, setRunSeed] = useState(0);
   const [board, setBoard] = useState<ScoreBoard>(emptyScores);
-  const [last, setLast] = useState<{ score: number; label: string } | null>(null);
+  const [last, setLast] = useState<{
+    score: number;
+    label: string;
+    note?: string;
+    newBest: boolean;
+  } | null>(null);
   const apiRef = useRef<GameApi | null>(null);
   const reduceMotion = useRef(false);
 
   useEffect(() => {
     reduceMotion.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }, []);
+
+  const introBoard = phase === 'intro' && typeof window !== 'undefined' ? readScores(game.storageKey) : board;
 
   const beginPlay = useCallback(() => {
     setRunSeed(seed ?? freshSeed());
@@ -130,12 +141,14 @@ export function GameShell({
   }
 
   const onEnded = useCallback(
-    (score: number, label: string) => {
+    (score: number, label: string, note?: string) => {
       const at = new Date().toISOString();
-      const next = recordScore(readScores(game.storageKey), { at, score, label }, game.scoreMode);
+      const previous = readScores(game.storageKey);
+      const next = recordScore(previous, { at, score, label }, game.scoreMode);
       writeScores(game.storageKey, next);
       setBoard(next);
-      setLast({ score, label });
+      const newBest = previous.best == null ? score > 0 : score > previous.best;
+      setLast({ score, label, note, newBest });
       setPhase('result');
       setPaused(false);
       track({ name: 'original_result', slug: game.slug, score });
@@ -172,19 +185,33 @@ export function GameShell({
     playing: phase === 'play' && !paused,
   };
 
+  const shownBoard = phase === 'intro' ? introBoard : board;
+  const bestText =
+    shownBoard.best != null
+      ? `Your best: ${unitLabel(game, shownBoard.best, String(shownBoard.best))}`
+      : null;
+
   return (
     <GameApiContext.Provider value={context}>
-      <div className={`relative ${BOARD_MIN_HEIGHT}`}>
+      <div
+        data-game-phase={phase}
+        className="relative mx-auto flex w-full max-w-xl flex-col rounded-sheet bg-raised p-4"
+      >
         {phase === 'intro' ? (
-          <div className="flex min-h-[28rem] flex-col items-center justify-center gap-4 text-center">
-            <button type="button" className={buttonClass('play')} onClick={startFromIntro}>
+          <div className="flex min-h-[22rem] flex-col items-center justify-center gap-4 text-center">
+            {bestText ? <p className="text-ink-muted">{bestText}</p> : null}
+            <button
+              type="button"
+              className={buttonClass('play', 'lg')}
+              onClick={startFromIntro}
+            >
               Play
             </button>
           </div>
         ) : null}
 
         {phase === 'countdown' ? (
-          <div className="flex min-h-[28rem] flex-col items-center justify-center gap-4 text-center">
+          <div className="flex min-h-[22rem] flex-col items-center justify-center gap-4 text-center">
             <p className="text-display text-ink" aria-live="assertive">
               {count}
             </p>
@@ -195,39 +222,51 @@ export function GameShell({
         ) : null}
 
         {phase === 'play' ? (
-          <div className="min-h-[28rem]">
+          <div className="relative min-h-[22rem]">
+            <div
+              className={paused ? 'hidden' : undefined}
+              hidden={paused}
+              inert={paused ? true : undefined}
+              aria-hidden={paused || undefined}
+            >
+              {children}
+            </div>
             {paused ? (
-              <div className="flex min-h-[28rem] flex-col items-center justify-center gap-4 text-center">
+              <div className="flex min-h-[22rem] flex-col items-center justify-center gap-4 text-center">
                 <p className="text-ink">Paused. This tab was hidden, so the board is hidden too.</p>
-                <button type="button" className={buttonClass('play')} onClick={continuePlay}>
+                <button type="button" className={buttonClass('play', 'lg')} onClick={continuePlay}>
                   Continue
                 </button>
               </div>
-            ) : (
-              children
-            )}
+            ) : null}
           </div>
         ) : null}
 
         {phase === 'result' && last ? (
-          <div className="flex min-h-[28rem] flex-col items-center justify-center gap-3 text-center">
+          <div className="flex min-h-[22rem] flex-col items-center justify-center gap-3 text-center">
             <p className="font-display text-display text-ink" role="status">
               {last.label}
             </p>
+            {last.newBest ? <p className="text-ok">New best!</p> : null}
+            {last.note ? <p className="text-ink">{last.note}</p> : null}
             {board.best != null ? (
               <p className="text-ink-muted">
-                Your best: {formatBest(board.best, last.label, last.score)}
+                Your best: {unitLabel(game, board.best, last.label)}
               </p>
             ) : null}
             {board.recent.length > 1 ? (
               <ol className="w-full max-w-xs text-center text-ink-muted">
                 {board.recent.slice(1).map((entry) => (
-                  <li key={entry.at}>{entry.label}</li>
+                  <li key={entry.at}>{unitLabel(game, entry.score, entry.label)}</li>
                 ))}
               </ol>
             ) : null}
             <div className="mt-2 flex flex-wrap justify-center gap-2">
-              <button type="button" className={buttonClass('play')} onClick={startFromIntro}>
+              <button
+                type="button"
+                className={buttonClass('play', 'lg')}
+                onClick={startFromIntro}
+              >
                 Try again
               </button>
               <button type="button" className={buttonClass('secondary')} onClick={() => void share()}>
@@ -239,9 +278,4 @@ export function GameShell({
       </div>
     </GameApiContext.Provider>
   );
-}
-
-function formatBest(best: number, label: string, score: number): string {
-  if (best === score) return label;
-  return String(best);
 }

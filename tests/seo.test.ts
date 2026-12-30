@@ -103,7 +103,7 @@ describe('sitemaps', () => {
     expect(sets.games).toEqual([]);
     const locs = sets.pages.map((item) => item.loc).join('\n');
     expect(locs).not.toContain('/new/');
-    expect(locs).toContain('/originals/');
+    expect(locs).not.toContain('/originals/');
     expect(locs).not.toContain('/originals/number-memory/');
     expect(JSON.stringify(sets)).not.toContain('/page/');
     expect(JSON.stringify(sets)).not.toContain('/search/');

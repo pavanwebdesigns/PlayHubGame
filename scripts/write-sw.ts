@@ -34,6 +34,18 @@ function fontsIn(cssUrl: string): string[] {
   }
 }
 
+/** Dynamic imports are not in the HTML. Follow chunk URLs inside precached scripts. */
+function chunksIn(jsUrl: string): string[] {
+  try {
+    const js = readFileSync(`out${jsUrl}`, 'utf8');
+    return [...js.matchAll(/static\/chunks\/[A-Za-z0-9._-]+\.js/g)].map(
+      (match) => `/_next/${match[0]}`,
+    );
+  } catch {
+    return [];
+  }
+}
+
 function precacheUrls(): string[] {
   const urls = new Set<string>(STATIC);
   for (const page of PAGES) {
@@ -44,6 +56,16 @@ function precacheUrls(): string[] {
       if (url.endsWith('.css')) {
         for (const font of fontsIn(url)) urls.add(font);
       }
+    }
+  }
+  const pending = [...urls].filter((url) => url.endsWith('.js'));
+  while (pending.length > 0) {
+    const jsUrl = pending.pop();
+    if (!jsUrl) break;
+    for (const chunk of chunksIn(jsUrl)) {
+      if (urls.has(chunk)) continue;
+      urls.add(chunk);
+      pending.push(chunk);
     }
   }
   return [...urls].filter((url) => !url.includes('/game/'));

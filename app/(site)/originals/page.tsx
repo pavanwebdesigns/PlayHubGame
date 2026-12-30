@@ -1,4 +1,8 @@
-import { listOriginals, showOriginalDrafts } from '@/config/originals';
+import {
+  hasPublishedOriginals,
+  listOriginals,
+  showOriginalDrafts,
+} from '@/config/originals';
 import { isIndexable } from '@/lib/content-gate';
 import { pageMetadata } from '@/lib/seo';
 
@@ -6,7 +10,7 @@ export const metadata = pageMetadata({
   title: 'PlayHub Originals',
   description: 'Small games we made: click tests, reaction time, and number memory.',
   path: '/originals/',
-  index: true,
+  index: hasPublishedOriginals(),
 });
 
 export default function OriginalsIndexPage() {

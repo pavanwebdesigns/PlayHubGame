@@ -47,7 +47,7 @@ export default async function OriginalPage({
   if (!published && !showOriginalDrafts()) notFound();
   const doc = loadContent('originals', slug);
   return (
-    <main className="mx-auto max-w-3xl px-4 py-8">
+    <main className="original-page mx-auto max-w-3xl px-4 py-4">
       <p className="mb-2">
         <a href="/originals/" className="text-play">
           PlayHub Originals
@@ -55,14 +55,16 @@ export default async function OriginalPage({
       </p>
       <h1 className="mb-2 text-display-sm text-ink">{doc?.title ?? game.title}</h1>
       {!published ? (
-        <p className="mb-4 text-ink-muted">Draft. This page stays out of search until it is published.</p>
+        <p className="original-extra mb-3 text-ink-muted">
+          Draft. This page stays out of search until it is published.
+        </p>
       ) : null}
-      <p className="mb-4 max-w-prose text-ink">{game.how}</p>
+      <p className="original-extra mb-3 max-w-prose text-ink">{game.how}</p>
       <div data-original-slot="">
         <OriginalGameSlot game={game} />
       </div>
       {doc ? (
-        <div className="mt-8">
+        <div className="original-extra mt-8">
           <ContentBlocks blocks={doc.blocks} />
         </div>
       ) : null}

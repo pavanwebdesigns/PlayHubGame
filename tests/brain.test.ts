@@ -3,8 +3,10 @@ import { hashSeed, rngFor } from '@/lib/brain/rng';
 import {
   NUMBER_MEMORY_SHOW_SECONDS,
   backspace,
+  advanceAfterCorrect,
   beginRecall,
   redrawNumberMemory,
+  scoreLabel,
   startNumberMemory,
   submitNumberMemory,
   typeDigit,
@@ -42,14 +44,25 @@ describe('number memory', () => {
     state = submitNumberMemory(state);
     expect(state.ended).toBe(false);
     expect(state.score).toBe(3);
+    expect(state.phase).toBe('correct');
+    state = advanceAfterCorrect(state);
     expect(state.length).toBe(4);
     expect(state.phase).toBe('show');
     state = beginRecall(state);
     state = typeDigit(state, '0');
+    expect(submitNumberMemory(state).ended).toBe(false);
+    for (const digit of state.prompt) state = typeDigit(state, digit === '0' ? '1' : '0');
     state = submitNumberMemory(state);
     expect(state.ended).toBe(true);
-    expect(state.miss).toEqual({ expected: expect.any(String), given: '0' });
-    expect(state.miss?.expected).not.toBe('0');
+    expect(state.miss?.given).toHaveLength(4);
+    expect(state.miss?.expected).toHaveLength(4);
+    expect(state.miss?.given).not.toBe(state.miss?.expected);
+  });
+
+  it('labels scores with the digit unit', () => {
+    expect(scoreLabel(0)).toBe('0 digits');
+    expect(scoreLabel(1)).toBe('1 digit');
+    expect(scoreLabel(5)).toBe('5 digits');
   });
 
   it('redraws the same length with a new prompt', () => {

@@ -5,8 +5,8 @@ import { NumberMemoryGame } from '@/components/brain/NumberMemoryGame';
 import type { OriginalGame } from '@/config/originals';
 
 function NumberMemoryPlay() {
-  const { seed, playing } = useGameShell();
-  if (!playing || seed === 0) return <div className="min-h-[28rem]" aria-hidden="true" />;
+  const { seed } = useGameShell();
+  if (seed === 0) return <div className="min-h-[22rem]" aria-hidden="true" />;
   return <NumberMemoryGame key={seed} seed={seed} />;
 }
 

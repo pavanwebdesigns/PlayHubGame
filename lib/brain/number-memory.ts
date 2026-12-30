@@ -5,7 +5,7 @@ export const NUMBER_MEMORY_START_LENGTH = 3;
 /** Seconds the number stays on screen. Tune after playing. */
 export const NUMBER_MEMORY_SHOW_SECONDS = (length: number) => 0.5 + 0.5 * length;
 
-export type NumberMemoryPhase = 'show' | 'recall';
+export type NumberMemoryPhase = 'show' | 'recall' | 'correct';
 
 export type NumberMemoryState = {
   seed: number;
@@ -77,16 +77,11 @@ export function backspace(state: NumberMemoryState): NumberMemoryState {
 
 export function submitNumberMemory(state: NumberMemoryState): NumberMemoryState {
   if (state.ended || state.phase !== 'recall') return state;
+  if (state.input.length !== state.length) return state;
   if (state.input === state.prompt) {
-    const length = state.length + 1;
-    const round = state.round + 1;
     return {
       ...state,
-      round,
-      length,
-      prompt: promptDigits(state.seed, round, length),
-      input: '',
-      phase: 'show',
+      phase: 'correct',
       score: state.length,
       miss: null,
     };
@@ -96,4 +91,23 @@ export function submitNumberMemory(state: NumberMemoryState): NumberMemoryState 
     ended: true,
     miss: { expected: state.prompt, given: state.input },
   };
+}
+
+export function advanceAfterCorrect(state: NumberMemoryState): NumberMemoryState {
+  if (state.ended || state.phase !== 'correct') return state;
+  const length = state.length + 1;
+  const round = state.round + 1;
+  return {
+    ...state,
+    round,
+    length,
+    prompt: promptDigits(state.seed, round, length),
+    input: '',
+    phase: 'show',
+    miss: null,
+  };
+}
+
+export function scoreLabel(score: number): string {
+  return score === 1 ? '1 digit' : `${score} digits`;
 }

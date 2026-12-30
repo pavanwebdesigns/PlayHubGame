@@ -5,22 +5,34 @@ import { buttonClass } from '@/components/ui/Button';
 import { useGameShell, type GameApi } from '@/components/brain/GameShell';
 import {
   NUMBER_MEMORY_SHOW_SECONDS,
+  advanceAfterCorrect,
   backspace,
   beginRecall,
   redrawNumberMemory,
+  scoreLabel,
   startNumberMemory,
   submitNumberMemory,
   typeDigit,
   type NumberMemoryState,
 } from '@/lib/brain/number-memory';
 
-const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'] as const;
+const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const;
+
+function digitClass(length: number): string {
+  if (length >= 13) return 'font-display text-display-xs tracking-wide text-ink';
+  if (length >= 8) return 'font-display text-display-sm tracking-wide text-ink';
+  return 'font-display text-display-lg tracking-[0.2em] text-ink';
+}
 
 export function NumberMemoryGame({ seed }: { seed: number }) {
   const { register, onEnded, paused, playing } = useGameShell();
   const [state, setState] = useState<NumberMemoryState>(() => startNumberMemory(seed));
+  const [remain, setRemain] = useState(NUMBER_MEMORY_SHOW_SECONDS(3));
   const stateRef = useRef(state);
   const endedRef = useRef(false);
+  const reduceMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   useEffect(() => {
     stateRef.current = state;
@@ -43,21 +55,40 @@ export function NumberMemoryGame({ seed }: { seed: number }) {
 
   useEffect(() => {
     if (!playing || paused || state.phase !== 'show' || state.ended) return;
-    const ms = NUMBER_MEMORY_SHOW_SECONDS(state.length) * 1000;
+    const total = NUMBER_MEMORY_SHOW_SECONDS(state.length);
+    const started = Date.now();
+    const tick = window.setInterval(() => {
+      const left = Math.max(0, total - (Date.now() - started) / 1000);
+      setRemain(left);
+    }, 100);
     const timer = window.setTimeout(() => {
       setState((current) => beginRecall(current));
-    }, ms);
-    return () => window.clearTimeout(timer);
+    }, total * 1000);
+    return () => {
+      window.clearTimeout(timer);
+      window.clearInterval(tick);
+    };
   }, [playing, paused, state.phase, state.length, state.round, state.ended, state.prompt]);
+
+  useEffect(() => {
+    if (state.phase !== 'correct' || paused) return;
+    const timer = window.setTimeout(() => {
+      setState((current) => advanceAfterCorrect(current));
+    }, 700);
+    return () => window.clearTimeout(timer);
+  }, [state.phase, state.round, paused]);
 
   useEffect(() => {
     if (!state.ended || endedRef.current) return;
     endedRef.current = true;
+    const note = state.miss
+      ? `The number was ${state.miss.expected}. You typed ${state.miss.given.length > 0 ? state.miss.given : 'nothing'}.`
+      : undefined;
     const timer = window.setTimeout(() => {
-      onEnded(state.score, `${state.score} digits`);
-    }, 1800);
+      onEnded(state.score, scoreLabel(state.score), note);
+    }, 400);
     return () => window.clearTimeout(timer);
-  }, [state.ended, state.score, onEnded]);
+  }, [state.ended, state.score, state.miss, onEnded]);
 
   useEffect(() => {
     if (!playing || paused || state.phase !== 'recall' || state.ended) return;
@@ -73,6 +104,7 @@ export function NumberMemoryGame({ seed }: { seed: number }) {
         return;
       }
       if (event.key === 'Enter') {
+        if (event.target instanceof HTMLButtonElement) return;
         event.preventDefault();
         setState((current) => submitNumberMemory(current));
       }
@@ -82,74 +114,88 @@ export function NumberMemoryGame({ seed }: { seed: number }) {
   }, [playing, paused, state.phase, state.ended]);
 
   const spoken = playing && state.phase === 'show' && !paused ? state.prompt.split('').join(' ') : '';
+  const showSeconds = NUMBER_MEMORY_SHOW_SECONDS(state.length);
+  const canSubmit = state.input.length === state.length;
+  const keyClass = `${buttonClass('secondary')} min-h-bar w-full touch-manipulation`;
 
   return (
-    <div className="flex min-h-[28rem] flex-col items-center justify-center gap-4 text-center">
+    <div className="flex min-h-[22rem] flex-col items-center justify-center gap-3 text-center">
       <p className="sr-only" aria-live="assertive">
         {spoken}
       </p>
+      <p className="text-ink-muted">Level {state.length}</p>
       {state.phase === 'show' ? (
-        <p className="font-display text-display tracking-[0.2em] text-ink" aria-hidden="true">
-          {state.prompt}
-        </p>
-      ) : (
         <>
-          <p className="min-h-12 font-display text-display tracking-[0.2em] text-ink">
+          {reduceMotion ? (
+            <p className="text-ink-muted">{Math.ceil(remain)} seconds</p>
+          ) : (
+            <div className="h-1 w-full max-w-xs overflow-hidden rounded-button bg-line" aria-hidden="true">
+              <div
+                className="h-full origin-left bg-play"
+                style={{
+                  transform: `scaleX(${showSeconds === 0 ? 0 : remain / showSeconds})`,
+                }}
+              />
+            </div>
+          )}
+          <p className={`${digitClass(state.length)} break-all`} aria-hidden="true">
+            {state.prompt}
+          </p>
+        </>
+      ) : null}
+      {state.phase === 'correct' ? (
+        <p className="text-ok" role="status">
+          Correct
+        </p>
+      ) : null}
+      {state.phase === 'recall' ? (
+        <>
+          <p className={`${digitClass(state.length)} min-h-12 break-all`}>
             {state.input.length > 0 ? state.input : '·'}
           </p>
           {state.miss ? (
             <p className="text-ink" role="status">
-              You typed {state.miss.given.length > 0 ? state.miss.given : 'nothing'}. The number was{' '}
-              {state.miss.expected}.
+              The number was {state.miss.expected}. You typed{' '}
+              {state.miss.given.length > 0 ? state.miss.given : 'nothing'}.
             </p>
-          ) : null}
-          <div className="grid w-full max-w-xs grid-cols-3 gap-2" aria-label="Number keypad">
-            {KEYS.slice(0, 9).map((key) => (
+          ) : (
+            <div className="grid w-full max-w-xs grid-cols-3 gap-2" aria-label="Number keypad">
+              {KEYS.map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  className={keyClass}
+                  onClick={() => setState((current) => typeDigit(current, key))}
+                >
+                  {key}
+                </button>
+              ))}
               <button
-                key={key}
                 type="button"
-                className={buttonClass('secondary')}
-                onPointerDown={(event) => {
-                  event.preventDefault();
-                  setState((current) => typeDigit(current, key));
-                }}
+                className={`${buttonClass('ghost')} min-h-bar w-full touch-manipulation`}
+                onClick={() => setState((current) => backspace(current))}
               >
-                {key}
+                Delete
               </button>
-            ))}
-            <button
-              type="button"
-              className={buttonClass('ghost')}
-              onPointerDown={(event) => {
-                event.preventDefault();
-                setState((current) => backspace(current));
-              }}
-            >
-              Delete
-            </button>
-            <button
-              type="button"
-              className={buttonClass('secondary')}
-              onPointerDown={(event) => {
-                event.preventDefault();
-                setState((current) => typeDigit(current, '0'));
-              }}
-            >
-              0
-            </button>
-            <button
-              type="button"
-              className={buttonClass('play')}
-              onPointerDown={(event) => {
-                event.preventDefault();
-                setState((current) => submitNumberMemory(current));
-              }}
-            >
-              Submit
-            </button>
-          </div>
+              <button
+                type="button"
+                className={keyClass}
+                onClick={() => setState((current) => typeDigit(current, '0'))}
+              >
+                0
+              </button>
+              <button
+                type="button"
+                className={`${buttonClass('play')} min-h-bar w-full touch-manipulation`}
+                disabled={!canSubmit}
+                onClick={() => setState((current) => submitNumberMemory(current))}
+              >
+                Submit
+              </button>
+            </div>
+          )}
         </>
-      )}
+      ) : null}
     </div>
   );
 }

@@ -1001,6 +1001,12 @@ mark {
   color: var(--night);
 }
 
+.original-page:has([data-game-phase='play']) .original-extra,
+.original-page:has([data-game-phase='countdown']) .original-extra,
+.original-page:has([data-game-phase='result']) .original-extra {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
