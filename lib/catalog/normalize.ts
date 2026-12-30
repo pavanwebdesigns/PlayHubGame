@@ -45,7 +45,9 @@ export function normalizeFeedItems(items: readonly unknown[]): NormalizeResult {
 
     const game = parsed.data;
     const slug = slugFromNamespace(game.namespace);
-    const hub = hubFor(game.category);
+    const mapped = hubFor(game.category);
+    if (!mapped) unmapped.add(game.category);
+    const hub = mapped ?? 'casual';
     const publishedAt = toIso(game.date_published);
     const updatedAt = toIso(game.date_modified);
     const cover = stripQuery(game.banner_image);
@@ -54,20 +56,16 @@ export function normalizeFeedItems(items: readonly unknown[]): NormalizeResult {
 
     if (
       !slug ||
-      !hub ||
       !publishedAt ||
       !updatedAt ||
       !cover ||
       !icon ||
       !embedUrl
     ) {
-      if (!hub) unmapped.add(game.category);
       invalidCount += 1;
-      const reason = !hub
-        ? `unmapped category ${game.category}`
-        : !slug
-          ? 'namespace is not a slug'
-          : 'dates or urls could not be normalized';
+      const reason = !slug
+        ? 'namespace is not a slug'
+        : 'dates or urls could not be normalized';
       fail(invalidSamples, `${game.id}: ${reason}`);
       continue;
     }

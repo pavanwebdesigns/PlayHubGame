@@ -36,6 +36,7 @@ export type CatalogOutputs = {
   meta: CatalogMeta;
   coverWidths: Record<string, number>;
   coverWidthNote: string | null;
+  unmapped: string[];
 };
 
 type BuildInput = {
@@ -109,6 +110,7 @@ function assemble(
         maxInvalidRatio: MAX_INVALID_RATIO,
       },
     },
+    unmapped: [],
   };
 }
 
@@ -143,6 +145,7 @@ function fromSnapshot(input: BuildInput, reason: string): CatalogOutputs {
   });
   outputs.coverWidths = known;
   outputs.coverWidthNote = null;
+  outputs.unmapped = [];
   return outputs;
 }
 
@@ -152,8 +155,8 @@ export async function buildCatalog(input: BuildInput): Promise<CatalogOutputs> {
     const feed = await input.fetchFeed();
     const normalized = normalizeFeedItems(feed.items);
     if (normalized.unmapped.length > 0) {
-      throw new CatalogError(
-        `Unmapped categories: ${normalized.unmapped.join(', ')}. Add them in config/taxonomy.ts.`,
+      console.warn(
+        `Unmapped categories: ${normalized.unmapped.join(', ')}. Placed in the casual hub; raw tags kept.`,
       );
     }
     for (const sample of normalized.invalidSamples)
@@ -184,6 +187,7 @@ export async function buildCatalog(input: BuildInput): Promise<CatalogOutputs> {
     });
     outputs.coverWidths = widths;
     outputs.coverWidthNote = warning;
+    outputs.unmapped = normalized.unmapped;
     return outputs;
   } catch (error) {
     if (error instanceof CatalogError) throw error;

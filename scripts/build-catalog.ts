@@ -44,6 +44,16 @@ if (outputs.coverWidthNote) {
   if (summary) appendFileSync(summary, `\n${outputs.coverWidthNote}\n`);
 }
 writeFileSync(
+  'data/unmapped-categories.json',
+  `${JSON.stringify(outputs.unmapped)}\n`,
+);
+if (outputs.unmapped.length > 0) {
+  const note = `Unmapped GamePix categories (casual hub, raw tag kept): ${outputs.unmapped.join(', ')}`;
+  console.warn(note);
+  const summary = process.env.GITHUB_STEP_SUMMARY;
+  if (summary) appendFileSync(summary, `\n${note}\n`);
+}
+writeFileSync(
   'public/data/legacy-ids.json',
   `${JSON.stringify(outputs.legacyIds)}\n`,
 );
