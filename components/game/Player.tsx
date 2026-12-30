@@ -10,6 +10,12 @@ import { tipAt } from '@/config/loading-tips';
 import { PLAYER_SIZES, SPOTLIGHT_WIDTHS } from '@/lib/cover-sizes';
 import type { StoredFavorite } from '@/lib/favorites';
 import { rememberRecent } from '@/lib/recent';
+import {
+  exitNodeFullscreen,
+  popImmersiveHistory,
+  pushImmersiveHistory,
+  requestNodeFullscreen,
+} from '@/lib/immersive';
 import { nextPhase, wantsImmersive, type PlayerPhase } from '@/lib/player';
 
 export type PlayGame = {
@@ -111,9 +117,7 @@ export function Player({
     function onPop() {
       pushed.current = false;
       setImmersive(false);
-      if (document.fullscreenElement) {
-        void document.exitFullscreen().catch(() => {});
-      }
+      exitNodeFullscreen();
     }
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
@@ -131,21 +135,21 @@ export function Player({
     const node = shellRef.current;
     if (!node) return;
     if (document.fullscreenElement) {
-      void document.exitFullscreen().catch(() => {});
+      exitNodeFullscreen();
       return;
     }
-    void node.requestFullscreen?.().catch(() => {});
+    requestNodeFullscreen(node);
   }, []);
 
   function enterImmersive() {
     if (!pushed.current) {
-      history.pushState({ phImmersive: 1 }, '');
+      pushImmersiveHistory();
       pushed.current = true;
     }
     setImmersive(true);
     immersiveAt.current = performance.now();
     track({ name: 'immersive_enter', slug: game.slug });
-    void shellRef.current?.requestFullscreen?.().catch(() => {});
+    requestNodeFullscreen(shellRef.current);
     if (game.orientation !== 'landscape') return;
     try {
       const orientation = screen.orientation as ScreenOrientation & {
@@ -164,13 +168,11 @@ export function Player({
         : 0;
       track({ name: 'immersive_exit', slug: game.slug, seconds_in_game: seconds });
     }
-    if (document.fullscreenElement) {
-      void document.exitFullscreen().catch(() => {});
-    }
+    exitNodeFullscreen();
     setImmersive(false);
     if (!pushed.current) return;
     pushed.current = false;
-    history.back();
+    popImmersiveHistory();
   }, [game.slug]);
 
   useEffect(() => {

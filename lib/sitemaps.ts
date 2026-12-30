@@ -1,3 +1,4 @@
+import { ORIGINALS, hasPublishedOriginals } from '@/config/originals';
 import { visibleCollections } from '@/config/collections';
 import { HUB_SLUGS } from '@/config/taxonomy';
 import { contentUpdated, isIndexable } from '@/lib/content-gate';
@@ -30,11 +31,14 @@ export function sitemapSets(
       lastmod: contentUpdated('pages', 'new'),
     });
   }
-  for (const slug of ['reaction-time-test', 'cps-test'] as const) {
-    if (isIndexable('originals', slug)) {
+  if (hasPublishedOriginals()) {
+    pages.push({ loc: absoluteUrl('/originals/'), lastmod: null });
+  }
+  for (const game of ORIGINALS) {
+    if (isIndexable('originals', game.slug)) {
       pages.push({
-        loc: absoluteUrl(`/originals/${slug}/`),
-        lastmod: contentUpdated('originals', slug),
+        loc: absoluteUrl(`/originals/${game.slug}/`),
+        lastmod: contentUpdated('originals', game.slug),
       });
     }
   }

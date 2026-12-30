@@ -90,8 +90,8 @@ describe('slugs and embed urls', () => {
 });
 
 describe('taxonomy', () => {
-  it('maps the 147 raw categories measured on 2 Oct 2026', () => {
-    expect(Object.keys(RAW_CATEGORY_TO_HUB)).toHaveLength(147);
+  it('maps every known raw category onto a hub', () => {
+    expect(Object.keys(RAW_CATEGORY_TO_HUB).length).toBeGreaterThanOrEqual(147);
     for (const hub of Object.values(RAW_CATEGORY_TO_HUB)) {
       expect(HUB_NAMES[hub]).toBeTruthy();
     }

@@ -12,7 +12,7 @@ const BEST_KEY = 'ph:reaction-best:v1';
 export function ReactionTest() {
   const { showToast } = useToast();
   const [phase, setPhase] = useState<'idle' | 'waiting' | 'ready' | 'result'>('idle');
-  const [message, setMessage] = useState('Press Start, then wait for the colour change.');
+  const [message, setMessage] = useState('Press Start, then wait for the color change.');
   const [score, setScore] = useState<number | null>(null);
   const [best, setBest] = useState<number | null>(null);
   const startTime = useRef(0);
@@ -28,7 +28,7 @@ export function ReactionTest() {
   function wait() {
     if (timeoutRef.current) window.clearTimeout(timeoutRef.current);
     setPhase('waiting');
-    setMessage('Wait for the colour change.');
+    setMessage('Wait for the color change.');
     setScore(null);
     const delay = Math.floor(Math.random() * 2000) + 1000;
     timeoutRef.current = window.setTimeout(() => {
@@ -46,7 +46,7 @@ export function ReactionTest() {
     }
     if (phase === 'waiting') {
       wait();
-      setMessage('Too early. Wait for the colour change.');
+      setMessage('Too early. Wait for the color change.');
       return;
     }
     const reaction = Date.now() - startTime.current;

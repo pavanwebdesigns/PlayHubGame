@@ -24,6 +24,36 @@
   --bar: 56px;
   --bar-lg: 64px;
   --row-tile: 10rem;
+  --nl-sky-top: #0b0624;
+  --nl-sky-mid: #2b1363;
+  --nl-sky-horizon: #8a2a8c;
+  --nl-glow: #ff5fb0;
+  --nl-road-top: #3a2670;
+  --nl-road-mid: #1d1440;
+  --nl-road-bottom: #110b2a;
+  --nl-ground-top: #3b1766;
+  --nl-ground-bottom: #0d0722;
+  --nl-car-top: #5bd0ff;
+  --nl-car-mid: #1596e6;
+  --nl-car-bottom: #0a4e93;
+  --nl-glass-top: #6b4bc0;
+  --nl-glass-bottom: #120a2e;
+  --nl-tail: #ff3b5c;
+  --nl-fog: #b467d6;
+  --nl-building-far: #44207c;
+  --nl-building-near: #1c0f48;
+  --nl-window-warm: #ffd08a;
+  --nl-window-pink: #ff9ad0;
+  --nl-window-cyan: #7fe0ff;
+  --nl-lane-pink: #ff2e93;
+  --nl-lane-cyan: #1fb8ff;
+  --nl-mark: #ede6ff;
+  --nl-barrier: #ff9f43;
+  --nl-wet: #7fdbff;
+  --nl-sign: #08041a;
+  --nl-car-shadow: #05021a;
+  --nl-wheel: #07041a;
+  --nl-plate: #eaf7ff;
 }
 
 @theme inline {
@@ -999,6 +1029,77 @@ img.cover-img[hidden] {
 mark {
   background: var(--play);
   color: var(--night);
+}
+
+.original-page:has([data-game-phase='play']) .original-extra,
+.original-page:has([data-game-phase='countdown']) .original-extra,
+.original-page:has([data-game-phase='result']) .original-extra {
+  display: none;
+}
+
+.game-immersive {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding:
+    env(safe-area-inset-top)
+    env(safe-area-inset-right)
+    env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  background: var(--night);
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+}
+
+.game-immersive-inner {
+  width: 100%;
+  margin: 0 auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.game-immersive[data-scene='board'] .game-immersive-inner {
+  max-width: 1100px;
+}
+
+.game-immersive[data-scene='fill'] .game-immersive-inner {
+  max-width: none;
+}
+
+.game-exit {
+  position: absolute;
+  top: max(0.5rem, env(safe-area-inset-top));
+  left: max(0.5rem, env(safe-area-inset-left));
+  z-index: 3;
+}
+
+.number-memory-flash {
+  background: var(--ok);
+  color: var(--night);
+}
+
+.number-memory-flash .text-ok,
+.number-memory-flash .text-ink-muted {
+  color: var(--night);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .number-memory-flash {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .number-memory-flash .text-ok {
+    color: var(--ok);
+  }
+
+  .number-memory-flash .text-ink-muted {
+    color: var(--ink-muted);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

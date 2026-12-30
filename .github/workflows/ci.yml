@@ -2,7 +2,7 @@ name: CI
 
 on:
   pull_request:
-    branches: [main, rebuild/next]
+    branches: [main, develop, rebuild/next]
   workflow_dispatch:
 
 permissions:
