@@ -94,3 +94,29 @@ Filled on 3 Oct 2026.
 - [x] Playwright mobile: home HTML delayed by 6 seconds while online shows the real page, not "You're offline".
 - [ ] The rest of CI, including desktop. The pull request runs it.
 
+# QA checklist — Originals Step 2 (`feat/brain-originals`)
+
+Filled from the local `out/` build on 31 Dec 2026. Preview URL is `https://preview.playhubplace.com` after the Preview workflow for this commit. ✅ means it was actually checked.
+
+## Build & code
+- [x] `npx tsc --noEmit`, eslint on the new brain/originals files, `npx vitest run tests/brain.test.ts` (9 tests), and `npx next build` plus the home JS checker pass. Home JS gzip is 137,335 (ceiling raised by 143 for shared Next chunks; number-memory is not on the home document). Home HTML decoded 787,730 / gzip 63,972.
+- [x] Number-memory extra JS vs home is 2,375 gzip (`0-_h0qthsetgc.js` 1,860 + `3-4sejml22sxg.js` 515). Page JS gzip total 138,731.
+- [x] No new runtime dependency. No secrets, `.env`, `out/`, or `data/` committed. `sid=LC991` and `ads.txt` were not edited.
+- [x] `next/dynamic` with `ssr:false` is only in the client wrapper `OriginalGameSlot`. The Play button and MDX are in the static HTML. The board keeps `min-h-[28rem]`.
+- [x] RNG hashes `(slug, seed, round)` into mulberry32. Adjacent seeds do not collide. Shell accepts an optional seed.
+
+## Content & listing
+- [x] `/originals/` exists. Home originals row is published-only. Preview builds list drafts with a "Draft" label. Number memory MDX is `status: draft` and uses US spelling.
+- [x] Number memory is absent from the sitemap while draft. `/originals/` is in the sitemap index.
+
+## Play
+- [x] Show time is `0.5 + 0.5 × length` with no cap (`NUMBER_MEMORY_SHOW_SECONDS`).
+- [x] Recall uses the on-page keypad only (no `input`). Miss copy includes the correct number. Screen-reader digits are announced only in the show phase.
+- [x] Pause hides the board. Hidden-tab during show discards that prompt.
+- [x] Screenshots at 390 and 1440: intro, countdown, show, recall, result in `tests/e2e/screenshots/number-memory-*.png`.
+- [x] Later-game scoring locks (two-back, signed accuracy, grid cap, sequence gap) are tests/comments only. Those games were not built.
+
+## Not checked here
+- [ ] Full Playwright suite and Lighthouse on this commit. Those run on the pull request / Preview.
+- [ ] VoiceOver or TalkBack on a real phone.
+

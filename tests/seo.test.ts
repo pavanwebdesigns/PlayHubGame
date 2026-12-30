@@ -101,7 +101,10 @@ describe('sitemaps', () => {
   it('keeps draft games and paginated urls out', () => {
     const sets = sitemapSets([game], new Date('2026-10-03T00:00:00.000Z'));
     expect(sets.games).toEqual([]);
-    expect(sets.pages.map((item) => item.loc).join('\n')).not.toContain('/new/');
+    const locs = sets.pages.map((item) => item.loc).join('\n');
+    expect(locs).not.toContain('/new/');
+    expect(locs).toContain('/originals/');
+    expect(locs).not.toContain('/originals/number-memory/');
     expect(JSON.stringify(sets)).not.toContain('/page/');
     expect(JSON.stringify(sets)).not.toContain('/search/');
   });
