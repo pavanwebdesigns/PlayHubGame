@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/1mq-uwrl3rwyr.css","style"]
+:HL["/_next/static/chunks/2l0hjj1aw7gnv.css","style"]
 :HL["/_next/static/media/70792942b0428d47-s.p.1bei-r7v80c20.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/anek_400-s.p.3xc522oi32ps0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/anek_500-s.p.1bldaf2hkky3x.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/anek_600-s.p.2ipl-ik6-l5dm.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/spotlight/boost-balloon-480.avif","image",{"type":"image/avif","fetchPriority":"high","imageSrcSet":"/spotlight/boost-balloon-480.avif 480w, /spotlight/boost-balloon-640.avif 640w, /spotlight/boost-balloon-800.avif 800w, /spotlight/boost-balloon-960.avif 960w","imageSizes":"(max-width: 767px) calc(100vw - 1.375rem), (max-width: 1279px) calc(100vw - 8rem), 68rem"}]
-0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"(site)","param":null,"prefetchHints":4096,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4224,"slots":null}}}}},"staleTime":300,"buildId":"feace4f8133f"}
+:HL["/spotlight/garden-master-480.avif","image",{"type":"image/avif","fetchPriority":"high","imageSrcSet":"/spotlight/garden-master-480.avif 480w, /spotlight/garden-master-640.avif 640w, /spotlight/garden-master-800.avif 800w, /spotlight/garden-master-960.avif 960w","imageSizes":"(max-width: 767px) calc(100vw - 1.375rem), (max-width: 1279px) calc(100vw - 8rem), 68rem"}]
+0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"(site)","param":null,"prefetchHints":4096,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4224,"slots":null}}}}},"staleTime":300,"buildId":"88dc3819f126"}
