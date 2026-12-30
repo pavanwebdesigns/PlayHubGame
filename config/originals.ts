@@ -37,6 +37,14 @@ export const ORIGINALS = [
     scoreMode: 'high',
     storageKey: 'ph:brain:number-memory:v1',
   },
+  {
+    slug: 'night-lane',
+    title: 'Night Lane',
+    kind: 'brain',
+    how: 'A sign flashes one blocked lane, then vanishes. Change lane, dodge traffic, and keep your speed for 60 seconds.',
+    scoreMode: 'high',
+    storageKey: 'ph:brain:night-lane:v1',
+  },
 ] as const satisfies readonly OriginalGame[];
 
 export type OriginalSlug = (typeof ORIGINALS)[number]['slug'];

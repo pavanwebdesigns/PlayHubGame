@@ -133,7 +133,9 @@ describe('originals listing', () => {
   it('hides drafts unless asked', () => {
     const published = listOriginals({ includeDrafts: false }).map((game) => game.slug);
     expect(published).not.toContain('number-memory');
+    expect(published).not.toContain('night-lane');
     const all = listOriginals({ includeDrafts: true }).map((game) => game.slug);
     expect(all).toContain('number-memory');
+    expect(all).toContain('night-lane');
   });
 });

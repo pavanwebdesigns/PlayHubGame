@@ -8,7 +8,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: 'PlayHub Originals',
-  description: 'Small games we made: click tests, reaction time, and number memory.',
+  description: 'Small games we made: click tests, reaction time, number memory, and Night Lane.',
   path: '/originals/',
   index: hasPublishedOriginals(),
 });

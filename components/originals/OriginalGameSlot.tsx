@@ -17,10 +17,15 @@ const NumberMemorySlot = dynamic(
   () => import('@/components/brain/NumberMemorySlot').then((mod) => mod.NumberMemorySlot),
   { loading: Placeholder },
 );
+const NightLaneSlot = dynamic(
+  () => import('@/components/brain/NightLaneSlot').then((mod) => mod.NightLaneSlot),
+  { loading: Placeholder },
+);
 
 export function OriginalGameSlot({ game, seed }: { game: OriginalGame; seed?: number }) {
   if (game.slug === 'cps-test') return <CpsTest />;
   if (game.slug === 'reaction-time-test') return <ReactionTest />;
   if (game.slug === 'number-memory') return <NumberMemorySlot game={game} seed={seed} />;
+  if (game.slug === 'night-lane') return <NightLaneSlot game={game} seed={seed} />;
   return <Placeholder />;
 }

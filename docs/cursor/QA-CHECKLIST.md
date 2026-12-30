@@ -141,3 +141,24 @@ Filled from the local `out/` build on 31 Dec 2026. ✅ means it was actually che
 - [x] CI Build on the first push of this pull request passed, including Playwright and Lighthouse.
 - [ ] VoiceOver or TalkBack.
 
+# QA checklist — Night Lane Stage 1 (`feat/brain-originals`)
+
+Filled from the local `out/` build on 31 Dec 2026. ✅ means it was actually checked.
+
+## Build & code
+- [x] `npm run lint`, `tsc --noEmit`, `npm test` (92 tests), and `npm run build` pass. Home JS gzip is 137,333 (budget 137,335).
+- [x] Night Lane extra JS vs home is 25,554 gzip, under the 30 KB game budget. The design files stay in `docs/design/night-lane/` and are not in `out/` or `public/`.
+- [x] Night Lane MDX is `status: draft`. `/originals/night-lane/` is omitted from the sitemap.
+- [x] No new runtime dependency. No secrets committed. `sid=LC991` and `ads.txt` were not edited.
+
+## Play
+- [x] Play enters the immersive overlay. Leave, Esc, and Back are wired. A run asks “Leave this run?”. Hidden-tab pause and Continue are covered by Playwright.
+- [x] Perfect bot: 0 hits over 1,000 seeds. Stand-still average km/h is below 70% of the perfect bot. Warning-time staircase and flashing-warning replace are unit-tested.
+- [x] Screenshots at 390 and 1440: intro and play. Desktop play shows more city at the sides. A 30 s recording and a 60.7 fps sample were taken on the local `out/` build at 390×844.
+- [x] Playwright `--workers=1`: 91 passed, 7 skipped.
+
+## Not checked here
+- [ ] Lighthouse on this commit. That runs on the pull request.
+- [ ] VoiceOver or TalkBack on a real phone.
+- [ ] Mid-range Android device fps. Local Chromium at 390 px reported 60.7 fps.
+

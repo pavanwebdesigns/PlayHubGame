@@ -13,6 +13,7 @@ const pages = [
   '/originals/cps-test/',
   '/originals/reaction-time-test/',
   '/originals/number-memory/',
+  '/originals/night-lane/',
   '/about/',
   '/contact/',
   '/privacy/',
