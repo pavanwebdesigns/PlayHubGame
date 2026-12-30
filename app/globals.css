@@ -1007,6 +1007,31 @@ mark {
   display: none;
 }
 
+.number-memory-flash {
+  background: var(--ok);
+  color: var(--night);
+}
+
+.number-memory-flash .text-ok,
+.number-memory-flash .text-ink-muted {
+  color: var(--night);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .number-memory-flash {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .number-memory-flash .text-ok {
+    color: var(--ok);
+  }
+
+  .number-memory-flash .text-ink-muted {
+    color: var(--ink-muted);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

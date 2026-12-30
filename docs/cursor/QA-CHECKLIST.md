@@ -135,8 +135,9 @@ Filled from the local `out/` build on 31 Dec 2026. ✅ means it was actually che
 - [x] `npm test` 87 passed. `npm run lint` and `tsc --noEmit` pass. Playwright `--workers=1`: 85 passed, 7 skipped. Default parallel workers flaked on the local Python server.
 - [x] Home JS gzip 137,335. Number-memory page JS gzip 138,732 (extra 2,376).
 - [x] Screenshots at 390 and 1440: intro, countdown, show, recall, correct, pause, result.
+- [x] Keypad keys are at least 56 px and use deck + edge on the raised card. A correct answer flashes ok and says Correct.
 
 ## Not checked here
-- [ ] Lighthouse. CI on this pull request runs it after `develop` was added to the CI branches.
+- [x] CI Build on the first push of this pull request passed, including Playwright and Lighthouse.
 - [ ] VoiceOver or TalkBack.
 

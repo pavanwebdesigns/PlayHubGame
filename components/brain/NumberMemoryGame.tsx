@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { buttonClass } from '@/components/ui/Button';
 import { useGameShell, type GameApi } from '@/components/brain/GameShell';
 import {
   NUMBER_MEMORY_SHOW_SECONDS,
@@ -116,10 +115,15 @@ export function NumberMemoryGame({ seed }: { seed: number }) {
   const spoken = playing && state.phase === 'show' && !paused ? state.prompt.split('').join(' ') : '';
   const showSeconds = NUMBER_MEMORY_SHOW_SECONDS(state.length);
   const canSubmit = state.input.length === state.length;
-  const keyClass = `${buttonClass('secondary')} min-h-bar w-full touch-manipulation`;
+  const keyClass =
+    'press relative inline-flex min-h-bar w-full items-center justify-center rounded-button border border-edge bg-deck text-ink touch-manipulation';
 
   return (
-    <div className="flex min-h-[22rem] flex-col items-center justify-center gap-3 text-center">
+    <div
+      className={`flex min-h-[22rem] flex-col items-center justify-center gap-3 text-center ${
+        state.phase === 'correct' ? 'number-memory-flash rounded-tile' : ''
+      }`}
+    >
       <p className="sr-only" aria-live="assertive">
         {spoken}
       </p>
@@ -172,7 +176,7 @@ export function NumberMemoryGame({ seed }: { seed: number }) {
               ))}
               <button
                 type="button"
-                className={`${buttonClass('ghost')} min-h-bar w-full touch-manipulation`}
+                className={keyClass}
                 onClick={() => setState((current) => backspace(current))}
               >
                 Delete
@@ -186,7 +190,7 @@ export function NumberMemoryGame({ seed }: { seed: number }) {
               </button>
               <button
                 type="button"
-                className={`${buttonClass('play')} min-h-bar w-full touch-manipulation`}
+                className="press relative inline-flex min-h-bar w-full items-center justify-center rounded-button bg-play text-night touch-manipulation disabled:bg-deck disabled:text-ink-muted"
                 disabled={!canSubmit}
                 onClick={() => setState((current) => submitNumberMemory(current))}
               >

@@ -215,7 +215,11 @@ export function GameShell({
             <p className="text-display text-ink" aria-live="assertive">
               {count}
             </p>
-            <button type="button" className={buttonClass('secondary')} onClick={beginPlay}>
+            <button
+              type="button"
+              className="press inline-flex min-h-tap items-center justify-center rounded-button border border-edge bg-deck px-5 text-ink"
+              onClick={beginPlay}
+            >
               Play
             </button>
           </div>
@@ -269,7 +273,11 @@ export function GameShell({
               >
                 Try again
               </button>
-              <button type="button" className={buttonClass('secondary')} onClick={() => void share()}>
+              <button
+                type="button"
+                className="press inline-flex min-h-tap items-center justify-center rounded-button border border-edge bg-deck px-5 text-ink"
+                onClick={() => void share()}
+              >
                 Share
               </button>
             </div>

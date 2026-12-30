@@ -111,6 +111,10 @@ test('keypad works with Tab Space, a click without a pointer, and Enter on Delet
   await page.keyboard.press('Enter');
   await expect(board(page).locator('p.min-h-12')).toHaveText('1');
   await expect(page.getByText(/The number was/)).toHaveCount(0);
+  const keyHeight = await page.getByRole('button', { name: '1', exact: true }).evaluate((node) => {
+    return node.getBoundingClientRect().height;
+  });
+  expect(keyHeight).toBeGreaterThanOrEqual(56);
 });
 
 test('pause keeps the current length, and a hidden show draws a new number', async ({ page }) => {
