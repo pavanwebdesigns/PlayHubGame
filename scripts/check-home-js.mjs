@@ -7,8 +7,8 @@ import { gzipSync } from 'node:zlib';
  * React and Next are about 130 KB gzip of this, so 120 KB cannot hold the page.
  * The number is the measured total: there is no spare room and no excluded script.
  * The analytics boot is not one of these scripts; it loads only after consent.
- * Pull requests still fail above this number. A scheduled Publish only warns,
- * because feed growth is not a code regression.
+ * Pull requests still fail above this number. Push, schedule, and
+ * workflow_dispatch only warn, because feed growth is not a code regression.
  */
 export const HOME_JS_BUDGET = 137_192;
 /** Measured on 2 Oct 2026. Growth past this needs a home-js: note in the PR. */
@@ -20,12 +20,15 @@ export const HOME_JS_GROWTH = 5 * 1024;
  * home HTML was 60,781 gzip / 738,463 decoded against 61,440 / 734,186.
  * The catalog had grown to 1,919 curated games; home still shows the same
  * 12-tile rows. The extra bytes are the shared layout flight.
- * Measured on this hotfix: 64,177 gzip and 789,564 decoded. The ceilings
- * are those numbers, so a pull request still fails if the document grows.
- * A scheduled Publish only warns when the feed pushes the file over.
+ * Measured on this hotfix: 64,177 gzip and 789,564 decoded. Ceilings are
+ * that measurement plus 5% headroom, because the feed changes daily.
+ * Pull requests still fail above these numbers. Push, schedule, and
+ * workflow_dispatch only warn when the feed pushes the file over.
  */
-export const HOME_HTML_GZIP_MAX = 64_177;
-export const HOME_HTML_RAW_MAX = 789_564;
+export const HOME_HTML_GZIP_MEASURED = 64_177;
+export const HOME_HTML_RAW_MEASURED = 789_564;
+export const HOME_HTML_GZIP_MAX = Math.ceil(HOME_HTML_GZIP_MEASURED * 1.05);
+export const HOME_HTML_RAW_MAX = Math.ceil(HOME_HTML_RAW_MEASURED * 1.05);
 
 export function homeJsGzip(root = 'out') {
   const home = readFileSync(join(root, 'index.html'), 'utf8');
@@ -58,8 +61,10 @@ const isDirectRun =
   process.argv[1] && process.argv[1].endsWith('check-home-js.mjs');
 
 function reportBudget(message) {
-  const scheduled = process.env.GITHUB_EVENT_NAME === 'schedule';
-  if (scheduled) {
+  const event = process.env.GITHUB_EVENT_NAME;
+  const warnOnly =
+    event === 'push' || event === 'schedule' || event === 'workflow_dispatch';
+  if (warnOnly) {
     console.warn(message);
     return;
   }
