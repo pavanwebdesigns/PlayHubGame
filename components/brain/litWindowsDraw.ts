@@ -235,6 +235,7 @@ export class LitWindowsRenderer {
   private palette: Palette;
   private stars: Star[] = [];
   private skyline: SkylineBuilding[] = [];
+  private compactLandscape = false;
 
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
@@ -255,7 +256,7 @@ export class LitWindowsRenderer {
   public syncLayoutSize(): void {
     const rect = this.canvas.getBoundingClientRect();
     this.width = Math.max(320, Math.round(rect.width || window.innerWidth));
-    this.height = Math.max(320, Math.round(rect.height || window.innerHeight));
+    this.height = Math.max(1, Math.round(rect.height || window.innerHeight));
     this.dpr = Math.min(window.devicePixelRatio || 1, 2);
     const nextW = Math.round(this.width * this.dpr);
     const nextH = Math.round(this.height * this.dpr);
@@ -269,8 +270,21 @@ export class LitWindowsRenderer {
     return { width: this.width, height: this.height };
   }
 
+  public setCompactLandscape(value: boolean): void {
+    this.compactLandscape = value;
+  }
+
   public computeBoardLayout(cols: number, rows: number): BoardLayout {
-    return computeBoardLayout(this.width, this.height, cols, rows);
+    return computeBoardLayout(this.width, this.height, cols, rows, this.compactLandscape);
+  }
+
+  private stageElement(): HTMLElement | null {
+    const parent = this.canvas.parentElement;
+    return parent instanceof HTMLElement ? parent : null;
+  }
+
+  private canvasBox(): DOMRect {
+    return this.canvas.getBoundingClientRect();
   }
 
   private createStars(): Star[] {
@@ -410,17 +424,25 @@ export class LitWindowsRenderer {
   private drawTitleTower(elapsed: number, reducedMotion: boolean): void {
     const ctx = this.ctx;
     const w = this.width;
-    const h = this.height;
     const p = this.palette;
-    const isCompactLandscape = h < 500 && w > h;
-    const topReserve = isCompactLandscape ? 58 : 232;
-    const bottomReserve = isCompactLandscape ? 42 : 168;
-    const availH = Math.max(120, h - topReserve - bottomReserve);
-    const towerH = Math.min(isCompactLandscape ? 260 : 300, availH);
+    const stage = this.stageElement();
+    const hero = stage?.querySelector('.lw-title-hero');
+    const actions = stage?.querySelector('.lw-title-actions');
+    if (!(hero instanceof HTMLElement) || !(actions instanceof HTMLElement)) return;
+    const canvasBox = this.canvasBox();
+    const gapTop = hero.getBoundingClientRect().bottom - canvasBox.top;
+    const gapBottom = canvasBox.bottom - actions.getBoundingClientRect().top;
+    const gapH = canvasBox.height - gapTop - gapBottom;
+    if (gapH < 120) return;
+    const pad = 8;
+    const spire = 32;
+    const innerH = gapH - pad * 2;
+    const towerH = Math.min(300, innerH - spire);
+    if (towerH < 48) return;
     const towerW = Math.min(196, w * 0.44, towerH * 0.62);
-    const centerX = isCompactLandscape ? Math.round(w * 0.17) : Math.round(w * 0.5);
+    const centerX = Math.round(w * 0.5);
     const tx = Math.round(centerX - towerW * 0.5);
-    const ty = Math.round(topReserve + (availH - towerH) * 0.5);
+    const ty = Math.round(gapTop + pad + spire + (innerH - spire - towerH) * 0.5);
 
     const aura = ctx.createRadialGradient(centerX, ty + towerH * 0.5, 20, centerX, ty + towerH * 0.5, towerW * 1.15);
     aura.addColorStop(0, rgba(p.yellow, 0.14));
@@ -816,7 +838,7 @@ export class LitWindowsRenderer {
     const pal = this.palette;
     const w = this.width;
     const h = this.height;
-    const isCompactLandscape = h < 500 && w > h;
+    const isCompactLandscape = this.compactLandscape;
     const p = reducedMotion ? 1 : easeOutCubic(pullback);
     const scale = lerp(1.18, 1.0, p);
 
@@ -831,13 +853,23 @@ export class LitWindowsRenderer {
       centerX = w * 0.45;
       maxW = Math.min(220, w * 0.3);
     } else {
-      topSpace = 136;
-      bottomSpace = 258;
+      const stage = this.stageElement();
+      const header = stage?.querySelector('.lw-result-header');
+      const footer = stage?.querySelector('.lw-result-footer');
+      const canvasBox = this.canvasBox();
+      if (header instanceof HTMLElement && footer instanceof HTMLElement) {
+        topSpace = Math.max(0, header.getBoundingClientRect().bottom - canvasBox.top) + 28;
+        bottomSpace = Math.max(0, canvasBox.bottom - footer.getBoundingClientRect().top) + 8;
+      } else {
+        topSpace = 136;
+        bottomSpace = 258;
+      }
       centerX = w * 0.5;
       maxW = Math.min(256, w * 0.64);
     }
 
-    const availH = Math.max(180, h - topSpace - bottomSpace);
+    const availH = Math.max(0, h - topSpace - bottomSpace);
+    if (availH < 48) return;
     const floorCount = Math.max(1, floors.length);
     const towerH = Math.min(availH, floorCount * 28 + 16);
     const towerW = Math.min(maxW, towerH * 0.72);

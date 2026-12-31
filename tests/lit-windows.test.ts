@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   challengeOutcome,
+  challengeOutcomeCopy,
   computeBoardLayout,
   computeNextN,
   computeStartingN,
@@ -144,6 +145,8 @@ describe('lit windows rules', () => {
     const short = computeBoardLayout(375, 553, 5, 6);
     expect(short.topHudH + short.craneClearance + short.bottomReserved).toBeLessThanOrEqual(225);
     expect(short.frame.h).toBe(328);
+    const card = computeBoardLayout(390, 304, 4, 4);
+    expect(card.topHudH).toBe(80);
   });
 
   it('accepts a valid challenge and ignores a bad one', () => {
@@ -155,5 +158,8 @@ describe('lit windows rules', () => {
     expect(challengeOutcome(100, 90)).toBe('beaten');
     expect(challengeOutcome(90, 90)).toBe('tied');
     expect(challengeOutcome(80, 90)).toBe('missed');
+    expect(challengeOutcomeCopy('beaten', 13_200, 13_650)).toBe('You beat 13,200');
+    expect(challengeOutcomeCopy('tied', 13_200, 13_200)).toBe('You tied 13,200');
+    expect(challengeOutcomeCopy('missed', 13_200, 12_750)).toBe('13,200 to beat. You were 450 short');
   });
 });

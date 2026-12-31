@@ -48,6 +48,8 @@ export type LitWindowsHud = {
   perfectFloors: number;
   mostAtOnce: number;
   bestScore: number | null;
+  lastScore: number | null;
+  titleBest: number | null;
   newBest: boolean;
   challengeBeat: number | null;
   challengeCopy: string | null;
@@ -82,6 +84,20 @@ function phoneLandscape(): boolean {
   return window.innerHeight < 500 && window.innerWidth > window.innerHeight;
 }
 
+function keyBlock(target: EventTarget | null): 'typing' | 'control' | null {
+  let node: Node | null = target instanceof Node ? target : null;
+  while (node) {
+    if (node instanceof HTMLElement) {
+      if (node.isContentEditable) return 'typing';
+      const tag = node.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return 'typing';
+      if (tag === 'BUTTON' || tag === 'A') return 'control';
+    }
+    node = node.parentNode;
+  }
+  return null;
+}
+
 export class LitWindowsEngine {
   private readonly canvas: HTMLCanvasElement;
   private readonly renderer: LitWindowsRenderer;
@@ -110,6 +126,7 @@ export class LitWindowsEngine {
   private lastBestBeforeRun: number | null = null;
   private shownPinkTip = false;
   private challengeActive = false;
+  private immersive = false;
 
   private pattern: FloorPattern | null = null;
   private usedSignatures = new Set<string>();
@@ -167,13 +184,18 @@ export class LitWindowsEngine {
       windowsLit: this.windowsLitTotal,
       perfectFloors: this.perfectFloors,
       mostAtOnce: this.mostOnPerfectFloor,
-      bestScore: this.lastBestBeforeRun,
+      bestScore: this.screen === 'gameover' ? this.saveData.bestScore : this.lastBestBeforeRun,
+      lastScore:
+        this.saveData.runsCompleted > 0
+          ? (this.saveData.lastTen[this.saveData.lastTen.length - 1] ?? this.saveData.bestScore)
+          : null,
+      titleBest: this.saveData.runsCompleted > 0 ? this.saveData.bestScore : null,
       newBest:
         this.lastBestBeforeRun != null && this.score > this.lastBestBeforeRun && this.screen === 'gameover',
       challengeBeat: beat,
       challengeCopy:
         this.screen === 'gameover' && beat != null
-          ? challengeOutcomeCopy(challengeOutcome(this.score, beat), beat)
+          ? challengeOutcomeCopy(challengeOutcome(this.score, beat), beat, this.score)
           : null,
       pauseNote: this.pausedFromShowing
         ? 'Pattern hidden. A fresh pattern will appear when you resume.'
@@ -245,16 +267,18 @@ export class LitWindowsEngine {
   }
 
   public leaveRun(): void {
-    this.paused = false;
-    this.pausedFromShowing = false;
-    this.settingsModalFromTitle = false;
-    this.screen = 'title';
-    this.phase = 'idle';
-    this.pattern = null;
-    this.audio.setPaused(false);
-    this.hooks.setRunActive(false);
+    this.showTitle();
     this.hooks.leaveToPage();
-    this.emit();
+  }
+
+  public showTitleIfFinished(): void {
+    if (this.screen !== 'gameover') return;
+    this.showTitle();
+  }
+
+  public setImmersive(value: boolean): void {
+    this.immersive = value;
+    this.syncCompactLandscape();
     this.renderFrame();
   }
 
@@ -315,7 +339,12 @@ export class LitWindowsEngine {
 
   public onKey(ev: KeyboardEvent): void {
     const key = ev.key;
-    if (key === 'p' || key === 'P' || key === 'Escape') {
+    const blocked = keyBlock(ev.target);
+    const pauseKey = key === 'p' || key === 'P' || key === 'Escape';
+    if (blocked === 'typing') return;
+    if (blocked === 'control' && !pauseKey) return;
+
+    if (pauseKey) {
       if (this.screen === 'playing' && this.phase !== 'tip_pink') {
         ev.preventDefault();
         if (!this.paused) this.pause();
@@ -326,18 +355,6 @@ export class LitWindowsEngine {
         this.resume();
         return;
       }
-    }
-
-    if (this.screen === 'title' && !this.paused && (key === 'Enter' || key === ' ')) {
-      ev.preventDefault();
-      this.startFromTitle();
-      return;
-    }
-
-    if (this.screen === 'playing' && this.phase === 'tip_pink' && (key === 'Enter' || key === ' ')) {
-      ev.preventDefault();
-      this.dismissPinkTip();
-      return;
     }
 
     if (this.screen !== 'playing' || this.paused || this.phase !== 'input' || !this.pattern) return;
@@ -377,6 +394,7 @@ export class LitWindowsEngine {
   public handleResize(): void {
     const nextLandscape = phoneLandscape();
     this.renderer.resize();
+    this.syncCompactLandscape();
     if (nextLandscape && !this.landscape && this.screen === 'playing') {
       this.landscape = true;
       this.pause();
@@ -462,6 +480,8 @@ export class LitWindowsEngine {
     this.shareFeedback = '';
     this.lastBestBeforeRun = this.saveData.runsCompleted > 0 ? this.saveData.bestScore : null;
     this.hooks.enterImmersive();
+    this.immersive = true;
+    this.syncCompactLandscape();
     this.hooks.setRunActive(true);
 
     if (!this.saveData.practiceDone) {
@@ -703,6 +723,25 @@ export class LitWindowsEngine {
     if (this.screen === 'gameover') return 1;
     if (this.isPractice) return 0;
     return Math.max(0, Math.min(1, (this.floorNumber - 1) / (LIT_WINDOWS_FLOORS - 1)));
+  }
+
+  private showTitle(): void {
+    this.paused = false;
+    this.pausedFromShowing = false;
+    this.settingsModalFromTitle = false;
+    this.screen = 'title';
+    this.phase = 'idle';
+    this.pattern = null;
+    this.immersive = false;
+    this.audio.setPaused(false);
+    this.syncCompactLandscape();
+    this.hooks.setRunActive(false);
+    this.emit();
+    this.renderFrame();
+  }
+
+  private syncCompactLandscape(): void {
+    this.renderer.setCompactLandscape(this.immersive && phoneLandscape());
   }
 
   private renderFrame(): void {

@@ -197,11 +197,16 @@ export function challengeOutcome(score: number, beat: number): ChallengeOutcome 
   return 'missed';
 }
 
-export function challengeOutcomeCopy(outcome: ChallengeOutcome, beat: number): string {
+export function challengeOutcomeCopy(
+  outcome: ChallengeOutcome,
+  beat: number,
+  score: number,
+): string {
   const target = beat.toLocaleString('en-US');
-  if (outcome === 'beaten') return `You beat ${target}.`;
-  if (outcome === 'tied') return `You tied ${target}.`;
-  return `You missed ${target}.`;
+  if (outcome === 'beaten') return `You beat ${target}`;
+  if (outcome === 'tied') return `You tied ${target}`;
+  const short = Math.max(0, beat - score).toLocaleString('en-US');
+  return `${target} to beat. You were ${short} short`;
 }
 
 export function challengeUrl(origin: string, link: ChallengeLink): string {
@@ -243,12 +248,13 @@ export function computeBoardLayout(
   height: number,
   cols: number,
   rows: number,
+  compactLandscape = false,
 ): BoardLayout {
   const w = width;
   const h = height;
   const portrait = h >= w;
   const phonePortrait = portrait && w >= 360;
-  const isCompactLandscape = h < 500 && w > h;
+  const isCompactLandscape = compactLandscape;
 
   const innerPad = cols >= 6 ? 10 : 12;
   const gap = cols >= 6 ? 6 : 8;

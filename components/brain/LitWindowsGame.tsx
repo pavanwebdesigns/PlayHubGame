@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useGameShell } from '@/components/brain/GameShell';
 import { LitWindowsEngine, type LitWindowsHud } from '@/components/brain/litWindowsEngine';
 import type { ChallengeLink } from '@/lib/brain/lit-windows';
@@ -21,6 +21,8 @@ const EMPTY_HUD: LitWindowsHud = {
   perfectFloors: 0,
   mostAtOnce: 0,
   bestScore: null,
+  lastScore: null,
+  titleBest: null,
   newBest: false,
   challengeBeat: null,
   challengeCopy: null,
@@ -41,8 +43,9 @@ const EMPTY_HUD: LitWindowsHud = {
 };
 
 export function LitWindowsGame({ challenge }: { challenge: ChallengeLink | null }) {
-  const { enterImmersive, leaveToPage, setRunActive, register } = useGameShell();
+  const { enterImmersive, leaveToPage, setRunActive, register, immersive } = useGameShell();
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const continueRef = useRef<HTMLButtonElement>(null);
   const engineRef = useRef<LitWindowsEngine | null>(null);
   const [hud, setHud] = useState<LitWindowsHud>(EMPTY_HUD);
   const [link, setLink] = useState(challenge);
@@ -91,6 +94,21 @@ export function LitWindowsGame({ challenge }: { challenge: ChallengeLink | null 
     return () => document.removeEventListener('fullscreenchange', onFullscreen);
   }, []);
 
+  useEffect(() => {
+    engineRef.current?.setImmersive(immersive);
+    if (!immersive) engineRef.current?.showTitleIfFinished();
+  }, [immersive]);
+
+  useEffect(() => {
+    if (hud.phase === 'tip_pink') continueRef.current?.focus();
+  }, [hud.phase]);
+
+  useLayoutEffect(() => {
+    if (hud.screen === 'playing' && !hud.paused && hud.phase !== 'tip_pink') {
+      canvasRef.current?.focus({ preventScroll: true });
+    }
+  }, [hud.screen, hud.paused, hud.phase]);
+
   const live =
     hud.screen === 'gameover'
       ? `Run finished. Score ${hud.score}. ${hud.windowsLit} windows lit.`
@@ -112,7 +130,12 @@ export function LitWindowsGame({ challenge }: { challenge: ChallengeLink | null 
       data-lw-seed={hud.seed}
       data-lw-start-n={hud.startN}
     >
-      <canvas ref={canvasRef} className="lw-canvas" aria-label="Lit Windows game board" />
+      <canvas
+        ref={canvasRef}
+        className="lw-canvas"
+        tabIndex={0}
+        aria-label="Lit Windows game board"
+      />
       <div className="sr-only" aria-live="polite">
         {live}
       </div>
@@ -176,6 +199,12 @@ export function LitWindowsGame({ challenge }: { challenge: ChallengeLink | null 
           <div className="lw-title-hero">
             <h2 className="lw-title-heading">Lit Windows</h2>
             <p className="lw-title-sub">12 floors. Watch the pattern, then light them back.</p>
+            {hud.lastScore != null && hud.titleBest != null ? (
+              <>
+                <p className="lw-title-sub">Last score: {hud.lastScore.toLocaleString('en-US')}</p>
+                <p className="lw-title-sub">Best score: {hud.titleBest.toLocaleString('en-US')}</p>
+              </>
+            ) : null}
             {link ? <p className="lw-title-sub">Score to beat: {link.beat.toLocaleString('en-US')}</p> : null}
           </div>
           <div className="lw-title-actions">
@@ -206,7 +235,12 @@ export function LitWindowsGame({ challenge }: { challenge: ChallengeLink | null 
                 <span>Ignore pink</span>
               </div>
             </div>
-            <button type="button" className="lw-btn lw-btn-primary" onClick={() => engineRef.current?.dismissPinkTip()}>
+            <button
+              ref={continueRef}
+              type="button"
+              className="lw-btn lw-btn-primary"
+              onClick={() => engineRef.current?.dismissPinkTip()}
+            >
               Continue
             </button>
           </div>
@@ -258,9 +292,6 @@ export function LitWindowsGame({ challenge }: { challenge: ChallengeLink | null 
             <div className="lw-result-kicker">Your tower tonight</div>
             <div className="lw-result-score">{hud.score.toLocaleString('en-US')}</div>
             <div className="lw-result-sub">{hud.windowsLit} windows lit</div>
-            {hud.challengeBeat != null && hud.challengeActive ? (
-              <div className="lw-result-sub">Score to beat: {hud.challengeBeat.toLocaleString('en-US')}</div>
-            ) : null}
             {hud.challengeCopy ? <div className="lw-result-sub">{hud.challengeCopy}</div> : null}
             {hud.newBest ? <div className="lw-result-sub">New best</div> : null}
           </div>
@@ -276,7 +307,7 @@ export function LitWindowsGame({ challenge }: { challenge: ChallengeLink | null 
               </div>
               <div className="lw-stat-card">
                 <span className="lw-stat-num">
-                  {hud.bestScore != null ? hud.bestScore.toLocaleString('en-US') : '—'}
+                  {(hud.bestScore ?? hud.score).toLocaleString('en-US')}
                 </span>
                 <span className="lw-stat-label">best score</span>
               </div>

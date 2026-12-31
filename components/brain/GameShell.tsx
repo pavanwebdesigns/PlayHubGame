@@ -56,6 +56,7 @@ export type ShellContextValue = {
   enterImmersive: () => void;
   leaveToPage: () => void;
   setRunActive: (active: boolean) => void;
+  immersive: boolean;
 };
 
 const GameApiContext = createContext<ShellContextValue | null>(null);
@@ -377,6 +378,7 @@ export function GameShell({
     enterImmersive,
     leaveToPage: leaveImmersive,
     setRunActive,
+    immersive,
   };
 
   const shownBoard = phase === 'intro' ? introBoard : board;
@@ -407,7 +409,7 @@ export function GameShell({
             : 'relative mx-auto flex w-full max-w-xl flex-col rounded-sheet bg-raised p-4'
         }
       >
-        {immersive ? (
+        {immersive && !(ownScreens && runActive) ? (
           <button
             type="button"
             className={`game-exit press inline-flex min-h-tap items-center justify-center rounded-button bg-deck px-4 text-ink${ownScreens ? ' game-exit-own' : ''}`}

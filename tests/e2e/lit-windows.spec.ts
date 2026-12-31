@@ -67,6 +67,24 @@ async function playFloors(page: Page, floors: number) {
   }
 }
 
+async function expectStartAboveNav(page: Page) {
+  const start = page.getByRole('button', { name: 'Start' });
+  const startBox = await start.boundingBox();
+  const navBox = await page.locator('.bottom-nav').boundingBox();
+  const cardBox = await page.locator('.lw-stage').boundingBox();
+  expect(startBox).toBeTruthy();
+  expect(cardBox).toBeTruthy();
+  expect(startBox!.y + startBox!.height).toBeLessThanOrEqual(cardBox!.y + cardBox!.height + 0.5);
+  if (navBox) expect(startBox!.y + startBox!.height).toBeLessThanOrEqual(navBox.y);
+  const lines = page.locator('.lw-title-heading, .lw-title-sub');
+  const count = await lines.count();
+  for (let i = 0; i < count; i += 1) {
+    const line = await lines.nth(i).boundingBox();
+    if (!line) continue;
+    expect(line.y + line.height).toBeLessThanOrEqual(startBox!.y + 0.5);
+  }
+}
+
 async function restoreWindow(page: Page) {
   await page.evaluate(async () => {
     if (document.fullscreenElement) await document.exitFullscreen();
@@ -103,7 +121,9 @@ test('pause while the pattern is visible deals a new pattern on resume', async (
   await page.goto('/originals/lit-windows/');
   await page.getByRole('button', { name: 'Start' }).click();
   await waitPhase(page, 'showing', 1);
+  await expect(page.getByRole('button', { name: 'Leave' })).toHaveCount(0);
   const first = await board(page).getAttribute('data-lw-yellow');
+  await page.getByRole('button', { name: 'Pause game' }).focus();
   await page.keyboard.press('p');
   await expect(page.getByRole('heading', { name: 'Paused' })).toBeVisible();
   await expect(page.getByText('Pattern hidden. A fresh pattern will appear when you resume.')).toBeVisible();
@@ -145,7 +165,7 @@ test('taps still hit after resize and after entering full screen', async ({ page
   let grid = getGridSpec(n);
   let layout = computeBoardLayout(
     Math.max(320, Math.round(box!.width)),
-    Math.max(320, Math.round(box!.height)),
+    Math.round(box!.height),
     grid.cols,
     grid.rows,
   );
@@ -167,7 +187,7 @@ test('taps still hit after resize and after entering full screen', async ({ page
   grid = getGridSpec(n);
   layout = computeBoardLayout(
     Math.max(320, Math.round(box!.width)),
-    Math.max(320, Math.round(box!.height)),
+    Math.round(box!.height),
     grid.cols,
     grid.rows,
   );
@@ -214,7 +234,7 @@ test('screenshots at the four sizes', async ({ page }) => {
       const grid = getGridSpec(n);
       const layout = computeBoardLayout(
         Math.max(320, Math.round(box!.width)),
-        Math.max(320, Math.round(box!.height)),
+        Math.round(box!.height),
         grid.cols,
         grid.rows,
       );
@@ -235,8 +255,88 @@ test('screenshots at the four sizes', async ({ page }) => {
     });
     await tapYellowByKeyboard(page);
     await expect(page.getByText('Your tower tonight')).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByRole('button', { name: 'Leave' })).toBeVisible();
+    await expect(page.locator('.lw-stat-num').nth(2)).not.toHaveText('—');
     await page.screenshot({
       path: `tests/e2e/screenshots/lit-windows-result-${size.w}x${size.h}.png`,
     });
+  }
+});
+
+test('header search and originals link keep their keys', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/originals/lit-windows/');
+  const search = page.getByLabel('Search games');
+  await search.click();
+  await page.keyboard.type('car race');
+  await expect(search).toHaveValue('car race');
+  await expect(board(page)).toHaveAttribute('data-lw-screen', 'title');
+  await expect(page.getByRole('button', { name: 'Start' })).toBeVisible();
+  await page.getByRole('link', { name: 'PlayHub Originals' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/originals\/$/);
+});
+
+test('card screenshots at 390x664 and 412x780', async ({ browser }) => {
+  test.setTimeout(360_000);
+  mkdirSync('tests/e2e/screenshots', { recursive: true });
+  const sizes = [
+    { w: 390, h: 664 },
+    { w: 412, h: 780 },
+  ];
+  for (const size of sizes) {
+    const context = await browser.newContext({
+      baseURL: 'http://127.0.0.1:4183',
+      viewport: { width: size.w, height: size.h },
+      deviceScaleFactor: 2,
+      hasTouch: true,
+      isMobile: true,
+    });
+    const page = await context.newPage();
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await markPracticeDone(page);
+
+    await page.goto('/originals/lit-windows/');
+    await expect(page.getByRole('button', { name: 'Start' })).toBeVisible();
+    await expectStartAboveNav(page);
+    await page.screenshot({
+      path: `tests/e2e/screenshots/lit-windows-card-title-${size.w}x${size.h}.png`,
+    });
+
+    await page.goto('/originals/lit-windows/?seed=77&n=5&beat=13200');
+    await expect(page.getByText('Score to beat: 13,200')).toBeVisible();
+    await expectStartAboveNav(page);
+    await page.screenshot({
+      path: `tests/e2e/screenshots/lit-windows-card-challenge-title-${size.w}x${size.h}.png`,
+    });
+
+    await page.getByRole('button', { name: 'Start' }).click();
+    await expect(page.locator('[data-immersive="true"]')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Leave' })).toHaveCount(0);
+    await playFloors(page, 12);
+    await expect(page.getByText('Your tower tonight')).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByRole('button', { name: 'Leave' })).toBeVisible();
+    await expect(page.locator('.lw-stat-num').nth(2)).not.toHaveText('—');
+    await page.screenshot({
+      path: `tests/e2e/screenshots/lit-windows-card-challenge-result-${size.w}x${size.h}.png`,
+    });
+
+    await page.getByRole('button', { name: 'Leave' }).click();
+    await expect(board(page)).toHaveAttribute('data-lw-screen', 'title');
+    await expect(page.getByText(/Last score:/)).toBeVisible();
+    await expect(page.getByText(/Best score:/)).toBeVisible();
+    await expectStartAboveNav(page);
+    await page.screenshot({
+      path: `tests/e2e/screenshots/lit-windows-card-after-leave-${size.w}x${size.h}.png`,
+    });
+
+    await page.goto('/originals/lit-windows/');
+    await page.getByRole('button', { name: 'Start' }).click();
+    await playFloors(page, 12);
+    await expect(page.getByText('Your tower tonight')).toBeVisible({ timeout: 10_000 });
+    await page.screenshot({
+      path: `tests/e2e/screenshots/lit-windows-card-result-${size.w}x${size.h}.png`,
+    });
+    await context.close();
   }
 });
