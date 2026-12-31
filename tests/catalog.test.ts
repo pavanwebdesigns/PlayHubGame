@@ -90,8 +90,13 @@ describe('slugs and embed urls', () => {
 });
 
 describe('taxonomy', () => {
-  it('maps the 147 raw categories measured on 2 Oct 2026', () => {
-    expect(Object.keys(RAW_CATEGORY_TO_HUB)).toHaveLength(147);
+  it('maps every known raw category onto a hub', () => {
+    expect(Object.keys(RAW_CATEGORY_TO_HUB).length).toBeGreaterThanOrEqual(147);
+    expect(hubFor('bmx')).toBe('sports');
+    expect(hubFor('gymnastics')).toBe('sports');
+    expect(hubFor('tiger')).toBe('casual');
+    expect(hubFor('vibe-coded')).toBe('skill-hyper-casual');
+    expect(hubFor('visual-novel')).toBe('adventure');
     for (const hub of Object.values(RAW_CATEGORY_TO_HUB)) {
       expect(HUB_NAMES[hub]).toBeTruthy();
     }
@@ -276,20 +281,23 @@ describe('thresholds and restore', () => {
     ).rejects.toBeInstanceOf(CatalogError);
   });
 
-  it('fails when a raw category is unmapped', async () => {
+  it('puts an unmapped category in casual and keeps the raw tag', async () => {
     const item = { ...sampleItem, category: 'brand-new-genre' };
-    await expect(
-      buildCatalog({
-        fetchFeed: async () => ({
-          items: [item],
-          pagesFetched: 1,
-          feedModified: null,
-        }),
-        loadSnapshot: () => ({ catalog: [game()], meta: null }),
-        measureCovers: async () => emptyCover,
-        withinThresholds: () => true,
+    const result = await buildCatalog({
+      fetchFeed: async () => ({
+        items: [item],
+        pagesFetched: 1,
+        feedModified: null,
       }),
-    ).rejects.toThrow(/Unmapped categories: brand-new-genre/);
+      loadSnapshot: () => ({ catalog: [game()], meta: null }),
+      measureCovers: async () => emptyCover,
+      withinThresholds: () => true,
+    });
+    expect(result.unmapped).toEqual(['brand-new-genre']);
+    expect(result.catalog).toHaveLength(1);
+    expect(result.catalog[0]?.hub).toBe('casual');
+    expect(result.catalog[0]?.rawCategory).toBe('brand-new-genre');
+    expect(result.catalog[0]?.tags).toEqual(['brand-new-genre']);
   });
 });
 

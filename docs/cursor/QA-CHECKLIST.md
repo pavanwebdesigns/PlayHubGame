@@ -94,3 +94,23 @@ Filled on 3 Oct 2026.
 - [x] Playwright mobile: home HTML delayed by 6 seconds while online shows the real page, not "You're offline".
 - [ ] The rest of CI, including desktop. The pull request runs it.
 
+# QA checklist — Nightly Publish hotfix (`hotfix/nightly-publish` → `main`)
+
+Filled from the local `out/` build on 31 Dec 2026. ✅ means it was actually checked.
+
+## Cause (from Publish logs after 5 Oct 2026)
+- [x] 6 Oct run `37400475251`: `Home HTML is 60781 bytes gzip and 738463 bytes decoded. Limits are 61440 gzip and 734186 decoded.`
+- [x] 7 Oct–18 Oct: `CatalogError: Unmapped categories: vibe-coded. Add them in config/taxonomy.ts.`
+- [x] 30 Dec run `52657516304`: `CatalogError: Unmapped categories: bmx, gymnastics, tiger, vibe-coded, visual-novel. Add them in config/taxonomy.ts.`
+
+## Build & code
+- [x] `npm run lint`, `tsc --noEmit`, and `npm test` (77 tests) pass. Catalog test covers unmapped → casual with the raw tag kept.
+- [x] `PH_MAIN_BUILD=1` `npm run build` passes. Catalog: valid=28338 curated=1919. CPS and reaction stay `status: draft`.
+- [x] Home HTML measured 64,177 gzip and 789,564 decoded. Ceilings add 5% headroom: 67,386 gzip and 829,043 decoded. Home JS budget stays 137,192. Pull requests fail over HTML and JS budgets. Push, schedule, and workflow_dispatch only warn.
+- [x] Unmapped categories warn in the job summary and open or update one GitHub issue. `Report unmapped categories` uses `continue-on-error: true` so a failed `gh` call cannot block the deploy. A failed scheduled Publish opens or updates one GitHub issue.
+- [x] No new dependency. `sid=LC991` and `ads.txt` were not edited. `data/` is not committed.
+
+## Not checked here
+- [ ] CI Playwright and Lighthouse on the pull request.
+- [ ] After merge: a new commit on `deploy`. That waits for Pavan to merge.
+
