@@ -97,6 +97,7 @@ export const RAW_CATEGORY_TO_HUB = {
   granny: 'adventure',
   gymnastics: 'sports',
   gun: 'shooting',
+  gymnastics: 'sports',
   'hair-salon': 'girls-dress-up',
   halloween: 'seasonal',
   helicopter: 'racing-driving',

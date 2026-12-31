@@ -19,6 +19,7 @@ concurrency:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   publish:
@@ -74,6 +75,13 @@ jobs:
           PH_MAIN_BUILD: '1'
           CATALOG_CACHE_DIR: ${{ github.workspace }}/.catalog-cache
           CATALOG_SNAPSHOT_DIR: ${{ github.workspace }}/.catalog-snapshot
+
+      - name: Report unmapped categories
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/report-unmapped-categories.mjs
 
       - name: Omit private dev pages
         run: rm -rf out/dev
@@ -308,4 +316,13 @@ jobs:
             echo "- Commit pushed: \`${{ steps.publish.outputs.changed }}\`"
             echo "- Main JS: \`${{ steps.guard.outputs.js }}\`"
             echo "- Smoke test: \`${{ steps.smoke.outcome }}\`"
+            if [ -f data/unmapped-categories.json ]; then
+              echo "- Unmapped categories: \`$(cat data/unmapped-categories.json)\`"
+            fi
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update nightly failure issue
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/report-publish-failure.mjs
