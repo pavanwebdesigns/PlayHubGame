@@ -35,6 +35,9 @@ public/sitemap-*.xml
 !.vscode/extensions.json
 .idea
 .DS_Store
+
+# Lit Windows prototype is reference only.
+docs/design/lit-windows/source/
 *.suo
 *.ntvs*
 *.njsproj

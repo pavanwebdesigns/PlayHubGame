@@ -53,6 +53,9 @@ export type ShellContextValue = {
   seed: number;
   paused: boolean;
   playing: boolean;
+  enterImmersive: () => void;
+  leaveToPage: () => void;
+  setRunActive: (active: boolean) => void;
 };
 
 const GameApiContext = createContext<ShellContextValue | null>(null);
@@ -103,10 +106,12 @@ function LastTenChart({ scores }: { scores: number[] }) {
 export function GameShell({
   game,
   seed,
+  ownScreens = false,
   children,
 }: {
   game: OriginalGame;
   seed?: number;
+  ownScreens?: boolean;
   children: ReactNode;
 }) {
   const { showToast } = useToast();
@@ -131,8 +136,16 @@ export function GameShell({
   const scrollY = useRef(0);
   const wakeRef = useRef<WakeLockSentinel | null>(null);
   const leaveAskRef = useRef(false);
+  const runActiveRef = useRef(false);
+  const leavingRef = useRef(false);
+  const ownScreensRef = useRef(ownScreens);
   const [immersive, setImmersive] = useState(false);
   const [leaveAsk, setLeaveAsk] = useState(false);
+  const [runActive, setRunActiveState] = useState(false);
+
+  useEffect(() => {
+    ownScreensRef.current = ownScreens;
+  }, [ownScreens]);
 
   useEffect(() => {
     reduceMotion.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -154,6 +167,7 @@ export function GameShell({
   }, [game.slug]);
 
   const leaveImmersive = useCallback(() => {
+    leavingRef.current = true;
     setLeaveAsk(false);
     setImmersive(false);
     exitNodeFullscreen();
@@ -165,7 +179,21 @@ export function GameShell({
     track({ name: 'immersive_exit', slug: game.slug, seconds_in_game: 0 });
   }, [game.slug]);
 
+  const setRunActive = useCallback((active: boolean) => {
+    runActiveRef.current = active;
+    setRunActiveState(active);
+  }, []);
+
   const requestLeave = useCallback(() => {
+    if (ownScreensRef.current) {
+      if (runActiveRef.current) {
+        apiRef.current?.pause();
+        setLeaveAsk(true);
+        return;
+      }
+      leaveImmersive();
+      return;
+    }
     if (phase === 'play') {
       apiRef.current?.pause();
       setPaused(true);
@@ -217,7 +245,7 @@ export function GameShell({
   }, [hiddenDuringShow]);
 
   useEffect(() => {
-    if (phase !== 'play') return;
+    if (ownScreens || phase !== 'play') return;
     function onVisibility() {
       if (document.hidden) {
         const showing = apiRef.current?.promptKind() === 'show';
@@ -242,10 +270,26 @@ export function GameShell({
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('orientationchange', onRotate);
     };
-  }, [phase, continuePlay]);
+  }, [phase, continuePlay, ownScreens]);
 
   useEffect(() => {
     function onPop() {
+      if (leavingRef.current) {
+        leavingRef.current = false;
+        pushed.current = false;
+        setImmersive(false);
+        setLeaveAsk(false);
+        exitNodeFullscreen();
+        window.scrollTo(0, scrollY.current);
+        return;
+      }
+      if (ownScreensRef.current && runActiveRef.current) {
+        pushImmersiveHistory();
+        pushed.current = true;
+        apiRef.current?.pause();
+        setLeaveAsk(true);
+        return;
+      }
       pushed.current = false;
       setImmersive(false);
       setLeaveAsk(false);
@@ -253,6 +297,7 @@ export function GameShell({
       window.scrollTo(0, scrollY.current);
     }
     function onKey(event: KeyboardEvent) {
+      if (ownScreensRef.current) return;
       if (event.key === 'Escape' && immersive) {
         event.preventDefault();
         requestLeave();
@@ -267,7 +312,8 @@ export function GameShell({
   }, [immersive, phase, requestLeave]);
 
   useEffect(() => {
-    if (phase !== 'play' || paused) {
+    const awake = ownScreens ? runActive : phase === 'play' && !paused;
+    if (!awake) {
       void wakeRef.current?.release().catch(() => {});
       wakeRef.current = null;
       return;
@@ -281,7 +327,7 @@ export function GameShell({
       void wakeRef.current?.release().catch(() => {});
       wakeRef.current = null;
     };
-  }, [phase, paused]);
+  }, [phase, paused, ownScreens, runActive]);
 
   const onEnded = useCallback(
     (score: number, label: string, note?: string, extras?: NightLaneEnd) => {
@@ -327,7 +373,10 @@ export function GameShell({
     onEnded,
     seed: runSeed,
     paused,
-    playing: phase === 'play' && !paused,
+    playing: ownScreens ? runActive : phase === 'play' && !paused,
+    enterImmersive,
+    leaveToPage: leaveImmersive,
+    setRunActive,
   };
 
   const shownBoard = phase === 'intro' ? introBoard : board;
@@ -335,7 +384,8 @@ export function GameShell({
     shownBoard.best != null
       ? `Your best: ${unitLabel(game, shownBoard.best, String(shownBoard.best))}`
       : null;
-  const fillScene = game.slug === 'night-lane';
+  const fillScene = game.slug === 'night-lane' || game.slug === 'lit-windows';
+  const shellPhase = ownScreens ? (immersive ? 'play' : 'intro') : phase;
   const pauseCopy =
     pauseReason === 'hidden'
       ? 'Paused. This tab was hidden, so the board is hidden too.'
@@ -347,8 +397,9 @@ export function GameShell({
     <GameApiContext.Provider value={context}>
       <div
         ref={shellRef}
-        data-game-phase={phase}
+        data-game-phase={shellPhase}
         data-immersive={immersive ? 'true' : 'false'}
+        data-own-screens={ownScreens ? 'true' : 'false'}
         data-scene={fillScene ? 'fill' : 'board'}
         className={
           immersive
@@ -359,14 +410,17 @@ export function GameShell({
         {immersive ? (
           <button
             type="button"
-            className="game-exit press inline-flex min-h-tap items-center justify-center rounded-button bg-deck px-4 text-ink"
+            className={`game-exit press inline-flex min-h-tap items-center justify-center rounded-button bg-deck px-4 text-ink${ownScreens ? ' game-exit-own' : ''}`}
             onClick={requestLeave}
           >
             Leave
           </button>
         ) : null}
         <div className={immersive ? 'game-immersive-inner relative flex h-full flex-col' : undefined}>
-        {phase === 'intro' ? (
+        {ownScreens ? (
+          <div className="relative h-full min-h-[22rem] flex-1">{children}</div>
+        ) : null}
+        {!ownScreens && phase === 'intro' ? (
           <div className="flex min-h-[22rem] flex-1 flex-col items-center justify-center gap-4 text-center">
             {bestText ? <p className="text-ink-muted">{bestText}</p> : null}
             <button
@@ -379,7 +433,7 @@ export function GameShell({
           </div>
         ) : null}
 
-        {phase === 'countdown' ? (
+        {!ownScreens && phase === 'countdown' ? (
           <div className="flex min-h-[22rem] flex-1 flex-col items-center justify-center gap-4 text-center">
             <p className="text-display text-ink" aria-live="assertive">
               {count}
@@ -394,7 +448,7 @@ export function GameShell({
           </div>
         ) : null}
 
-        {phase === 'play' ? (
+        {!ownScreens && phase === 'play' ? (
           <div className="relative h-full min-h-[22rem] flex-1">
             <div
               className={paused ? 'hidden h-full' : 'h-full'}
@@ -415,7 +469,7 @@ export function GameShell({
           </div>
         ) : null}
 
-        {phase === 'result' && last ? (
+        {!ownScreens && phase === 'result' && last ? (
           <div className="flex min-h-[22rem] flex-1 flex-col items-center justify-center gap-3 text-center">
             <p className="font-display text-display text-ink" role="status">
               {last.label}
@@ -485,6 +539,11 @@ export function GameShell({
                   className={buttonClass('play', 'lg')}
                   onClick={() => {
                     setLeaveAsk(false);
+                    if (ownScreens) {
+                      apiRef.current?.resume();
+                      enterImmersive();
+                      return;
+                    }
                     continuePlay();
                   }}
                 >

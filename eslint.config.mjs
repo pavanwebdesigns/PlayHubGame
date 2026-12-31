@@ -23,5 +23,6 @@ export default defineConfig([
     'out/**',
     '.next/**',
     '.lighthouseci/**',
+    'docs/design/lit-windows/source/**',
   ]),
 ]);

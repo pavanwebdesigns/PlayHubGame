@@ -182,3 +182,25 @@ Filled from the local `out/` build on 31 Dec 2026. ✅ means it was actually che
 - [ ] CI Playwright and Lighthouse on the pull request.
 - [ ] After merge: a new commit on `deploy`. That waits for Pavan to merge.
 
+# QA checklist — Lit Windows (`feat/lit-windows`)
+
+Filled from the local `out/` build on 31 Dec 2026. Preview only. The page stays draft. ✅ means it was actually checked.
+
+## Build & code
+- [x] `npm run lint`, `npm run typecheck`, `npm test` (102 tests), and `npm run build` pass. Home JS gzip is 137,333 (budget 137,335).
+- [x] Lit Windows extra JS vs home is 22,227 gzip. Home JS did not grow. The prototype in `docs/design/lit-windows/source/` is gitignored and is not in `out/`.
+- [x] Lit Windows MDX is `status: draft`. `/originals/lit-windows/` is omitted from the sitemap. Canonical has no query.
+- [x] No new runtime dependency. No secrets committed. `sid=LC991` and `ads.txt` were not edited. Duplicate `gymnastics` key in `config/taxonomy.ts` was removed so typecheck could pass.
+
+## Play
+- [x] Title sits in the page card. Start enters full screen. Leave returns to the page. Escape, P, and an unexpected full-screen exit open the game pause screen with Resume, Restart, and Leave. A challenge run hides Restart.
+- [x] Keyboard full run, pause-and-redeal, challenge link, bad challenge link, and taps after full screen and after resize are covered by Playwright.
+- [x] At 375×553 the 5×6 layout is 44 px cells, frame height 328, and header + crane + bottom reserve 225. The 6×6 layout is 46 px cells.
+- [x] Screenshots at 360×640, 375×553, 390×844, and 1440×900: title, floor 6 pattern, floor 12 pattern, result. Play drawing matches the prototype crane, frame, windows, and city. Site chrome and the Leave control are the port additions.
+- [x] Playwright `--workers=1`: Lit Windows 12 passed. Full suite 103 passed, 7 skipped.
+
+## Not checked here
+- [ ] Lighthouse on this commit. Preview only; no pull request.
+- [ ] VoiceOver or TalkBack on a real phone.
+- [ ] A real short phone. Playwright measured 375×553 in Chromium.
+

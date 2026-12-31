@@ -45,6 +45,14 @@ export const ORIGINALS = [
     scoreMode: 'high',
     storageKey: 'ph:brain:night-lane:v1',
   },
+  {
+    slug: 'lit-windows',
+    title: 'Lit Windows',
+    kind: 'brain',
+    how: 'Watch the yellow windows, then tap them back. Memory practice. Scores stay on this device.',
+    scoreMode: 'high',
+    storageKey: 'ph:brain:lit-windows:v1',
+  },
 ] as const satisfies readonly OriginalGame[];
 
 export type OriginalSlug = (typeof ORIGINALS)[number]['slug'];

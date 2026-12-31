@@ -14,6 +14,7 @@ const pages = [
   '/originals/reaction-time-test/',
   '/originals/number-memory/',
   '/originals/night-lane/',
+  '/originals/lit-windows/',
   '/about/',
   '/contact/',
   '/privacy/',

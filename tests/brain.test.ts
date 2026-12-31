@@ -134,8 +134,10 @@ describe('originals listing', () => {
     const published = listOriginals({ includeDrafts: false }).map((game) => game.slug);
     expect(published).not.toContain('number-memory');
     expect(published).not.toContain('night-lane');
+    expect(published).not.toContain('lit-windows');
     const all = listOriginals({ includeDrafts: true }).map((game) => game.slug);
     expect(all).toContain('number-memory');
     expect(all).toContain('night-lane');
+    expect(all).toContain('lit-windows');
   });
 });
