@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>PlayHub Brain: free brain practice games</title>
+    <meta name="description" content="Twelve short games for memory, attention, speed, math, flexibility and reasoning. Free, no login, for children and adults." />
+    <link rel="canonical" href="https://playhubplace.com/brain/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PlayHub Brain" />
+    <meta property="og:title" content="PlayHub Brain: free brain practice games" />
+    <meta property="og:description" content="Twelve short games for memory, attention, speed, math, flexibility and reasoning. Free, no login, for children and adults." />
+    <meta property="og:url" content="https://playhubplace.com/brain/" />
+    <meta property="og:image" content="https://playhubplace.com/brain/share/home.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Remove at launch -->
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#140b33" />
+    <link rel="icon" href="/brain/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/brain/touch-icon.png" />
+    <link rel="preload" href="/brain/fonts/anek-600.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="module" crossorigin src="/brain/assets/index-5lQIaeYB.js"></script>
+    <link rel="modulepreload" crossorigin href="/brain/assets/settings-B4Y-KOZg.js">
+    <link rel="modulepreload" crossorigin href="/brain/assets/game-card-eC0Yd1xw.js">
+    <link rel="modulepreload" crossorigin href="/brain/assets/skills-CMsBDMdz.js">
+    <link rel="modulepreload" crossorigin href="/brain/assets/practice-days-oNzlQjxK.js">
+    <link rel="stylesheet" crossorigin href="/brain/assets/settings-ByZt5KJF.css">
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="wrap bar">
+      <a class="brand" href="/brain/"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="11" height="11" rx="3" fill="#3a2d78"/><rect x="14" y="1" width="11" height="11" rx="3" fill="#ffb43a"/><rect x="1" y="14" width="11" height="11" rx="3" fill="#ffb43a"/><rect x="14" y="14" width="11" height="11" rx="3" fill="#3a2d78"/></svg>PlayHub Brain</a>
+      <div class="bar-end">
+        <nav class="tabs" aria-label="Main">
+          <a href="/brain/" aria-current="page">Home</a>
+          <a href="/brain/games/">Games</a>
+          <a href="/brain/progress/">Progress</a>
+        </nav>
+        <button class="icon-btn" id="open-settings" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+      </div>
+    </header>
+
+    <main id="content">
+      <section class="wrap welcome" id="welcome">
+        <div class="welcome-text">
+          <h1>Free brain practice games</h1>
+          <p class="lead">Twelve short games for memory, attention, speed, math and more. For children and adults.</p>
+          <div class="welcome-go">
+            <a class="btn" href="/brain/games/hungry-ducks/">Start with Hungry Ducks</a>
+            <a class="btn btn-quiet" href="#by-skill">See all games</a>
+          </div>
+          <ul class="facts-row">
+            <li>No login</li>
+            <li>A game takes 1 to 5 minutes</li>
+            <li>Your progress stays on this device</li>
+          </ul>
+        </div>
+        <div class="tower">
+          <ul id="building" aria-label="The games"></ul>
+        </div>
+      </section>
+
+      <section class="wrap" id="today" hidden>
+        <div class="today-head">
+          <div>
+            <h1 id="today-title">Today&rsquo;s practice</h1>
+            <p class="lead" id="today-lead">Play one game and light today&rsquo;s window.</p>
+          </div>
+          <ul class="week" id="week" aria-label="Practice this week"></ul>
+        </div>
+        <div id="next-games">
+          <h2 class="row-title">Next for you</h2>
+          <div class="cards" id="today-cards"></div>
+        </div>
+      </section>
+
+      <section class="wrap row" id="children">
+        <h2 class="row-title">Good for children</h2>
+        <p class="muted row-lead">Simple rules, easy first levels and no reading against the clock.</p>
+        <div class="cards" id="children-cards"></div>
+      </section>
+
+      <section class="wrap row" id="by-skill">
+        <h2 class="row-title">Pick a skill</h2>
+        <p class="muted row-lead">Every game practises one thing, and gets harder as you get better.</p>
+        <div class="skill-grid" id="skills"></div>
+      </section>
+
+      <section class="wrap row brain" id="brain" data-skill="memory">
+        <h2 class="row-title">Look inside your head</h2>
+        <p class="muted row-lead">Pick a skill and see which parts of the brain are busy in tasks like these. Drag the brain to turn it.</p>
+        <div class="brain-tabs" id="brain-tabs" role="group" aria-label="Skills"></div>
+        <div class="brain-box">
+          <div class="brain-stage" id="brain-stage">
+            <img id="brain-picture" src="/brain/art/brain-people.svg" alt="" width="220" height="182" loading="lazy" />
+            <canvas id="brain-canvas" role="img"></canvas>
+          </div>
+          <div class="brain-text" id="brain-text" aria-live="polite"></div>
+        </div>
+        <p class="brain-honest"><strong>What this does not mean.</strong> <span class="muted">Brain scans show these areas at work. That does not mean a game changes them. Play often and you get better at these games. We do not claim more than that.</span></p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <p>Practice games made by PlayHubPlace. Free, no login.</p>
+        <nav class="foot-links" aria-label="More">
+          <a href="https://playhubplace.com/">Free games</a>
+          <a href="/brain/privacy/">Privacy</a>
+          <a href="https://playhubplace.com/contact/">Contact</a>
+        </nav>
+      </div>
+    </footer>
+
+    <nav class="tabbar" aria-label="Main">
+      <a href="/brain/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Home</a>
+      <a href="/brain/games/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Games</a>
+      <a href="/brain/progress/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9"/></svg>Progress</a>
+    </nav>
+  </body>
+</html>

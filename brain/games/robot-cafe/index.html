@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Robot Cafe: memory practice game | PlayHub Brain</title>
+    <meta name="description" content="Remember which robot ordered what, then serve them when they come back. A free memory practice game with 12 levels." />
+    <link rel="canonical" href="https://playhubplace.com/brain/games/robot-cafe/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PlayHub Brain" />
+    <meta property="og:title" content="Robot Cafe: memory practice game" />
+    <meta property="og:description" content="Remember which robot ordered what, then serve them when they come back. A free memory practice game with 12 levels." />
+    <meta property="og:url" content="https://playhubplace.com/brain/games/robot-cafe/" />
+    <meta property="og:image" content="https://playhubplace.com/brain/share/robot-cafe.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Remove at launch -->
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#3a1b26" />
+    <link rel="icon" href="/brain/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/brain/touch-icon.png" />
+    <link rel="preload" href="/brain/fonts/anek-600.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="module" crossorigin src="/brain/assets/settings-B4Y-KOZg.js"></script>
+    <script type="module" crossorigin src="/brain/assets/game-card-eC0Yd1xw.js"></script>
+    <script type="module" crossorigin src="/brain/assets/skills-CMsBDMdz.js"></script>
+    <script type="module" crossorigin src="/brain/assets/game-BpzrlZEj.js"></script>
+    <link rel="stylesheet" crossorigin href="/brain/assets/settings-ByZt5KJF.css">
+    <link rel="stylesheet" crossorigin href="/brain/assets/game-DxPC7xfV.css">
+  </head>
+  <body data-game="robot-cafe">
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="wrap bar">
+      <a class="brand" href="/brain/"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="11" height="11" rx="3" fill="#3a2d78"/><rect x="14" y="1" width="11" height="11" rx="3" fill="#ffb43a"/><rect x="1" y="14" width="11" height="11" rx="3" fill="#ffb43a"/><rect x="14" y="14" width="11" height="11" rx="3" fill="#3a2d78"/></svg>PlayHub Brain</a>
+      <div class="bar-end">
+        <nav class="tabs" aria-label="Main">
+          <a href="/brain/">Home</a>
+          <a href="/brain/games/" aria-current="true">Games</a>
+          <a href="/brain/progress/">Progress</a>
+        </nav>
+        <button class="icon-btn" id="open-settings" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+      </div>
+    </header>
+
+    <main id="content">
+      <section class="hero">
+        <img class="hero-art" src="/brain/art/robot-cafe.svg" alt="" width="720" height="400" />
+        <div class="wrap hero-in">
+          <a class="crumb" href="/brain/games/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Games</a>
+          <span class="skill" data-skill="memory"><img src="/brain/art/brain-memory.svg" alt="" width="30" height="25" />Memory</span>
+          <h1>Robot Cafe</h1>
+          <p class="lead">Remember who ordered what. They will be back.</p>
+          <button class="btn btn-start" id="start" type="button">Start</button>
+        </div>
+      </section>
+      <div class="wrap game">
+        <div class="game-info">
+          <div class="beat" id="beat" hidden></div>
+          <dl class="stats scores" id="stats" hidden></dl>
+        </div>
+        <section class="uses" data-skill="memory">
+          <img src="/brain/art/brain-people.svg" alt="Side view of a brain with two areas lit: front and side" width="220" height="182" />
+          <div>
+            <h2>You practise memory</h2>
+            <p>Linking a face to a name and an order.</p>
+            <ul class="parts">
+              <li><strong>Front</strong> keeps your mind on who is who</li>
+              <li><strong>Side</strong> links the face to what goes with it, deep inside</li>
+            </ul>
+            <p class="muted small">Brain scans show these areas at work during tasks like this one. That does not mean a game changes them. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6871827/">Read the study</a></p>
+          </div>
+        </section>
+        <section class="how">
+          <h2>How to play</h2>
+          <ol class="steps">
+          <li>
+            <img src="/brain/art/cafe-1-meet.svg" alt="" width="220" height="220" />
+            <div>
+              <h3>Meet the robots</h3>
+              <p class="muted">Robots come one by one and order. You see each order for a few seconds.</p>
+            </div>
+          </li>
+          <li>
+            <img src="/brain/art/cafe-2-serve.svg" alt="" width="220" height="220" />
+            <div>
+              <h3>Serve the usual</h3>
+              <p class="muted">They come back in another order and ask for the usual. Pick what each one had.</p>
+            </div>
+          </li>
+          <li>
+            <img src="/brain/art/cafe-3-level.svg" alt="" width="220" height="220" />
+            <div>
+              <h3>Pass the level</h3>
+              <p class="muted">Miss 2 or fewer and the next level opens, with more robots and longer orders.</p>
+            </div>
+          </li>
+          </ol>
+        </section>
+        <section class="facts">
+          <h2>Good to know</h2>
+        <p class="muted">There are 12 levels. From level 3, some robots are new and never ordered, so press New here. From level 9, some levels ask for names too. Take as long as you like to answer.</p>
+        <p class="muted">On a keyboard, the number keys pick an answer and N means New here. P pauses the game.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <p>Practice games made by PlayHubPlace. Free, no login.</p>
+        <nav class="foot-links" aria-label="More">
+          <a href="https://playhubplace.com/">Free games</a>
+          <a href="/brain/privacy/">Privacy</a>
+          <a href="https://playhubplace.com/contact/">Contact</a>
+        </nav>
+      </div>
+    </footer>
+
+    <nav class="tabbar" aria-label="Main">
+      <a href="/brain/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Home</a>
+      <a href="/brain/games/" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Games</a>
+      <a href="/brain/progress/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9"/></svg>Progress</a>
+    </nav>
+  </body>
+</html>
