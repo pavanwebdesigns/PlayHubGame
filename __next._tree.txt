@@ -4,4 +4,4 @@
 :HL["/_next/static/media/anek_500-s.p.1bldaf2hkky3x.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/anek_600-s.p.2ipl-ik6-l5dm.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/spotlight/prism-match-3d-480.avif","image",{"type":"image/avif","fetchPriority":"high","imageSrcSet":"/spotlight/prism-match-3d-480.avif 480w, /spotlight/prism-match-3d-640.avif 640w, /spotlight/prism-match-3d-800.avif 800w, /spotlight/prism-match-3d-960.avif 960w","imageSizes":"(max-width: 767px) calc(100vw - 1.375rem), (max-width: 1279px) calc(100vw - 8rem), 68rem"}]
-0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"(site)","param":null,"prefetchHints":4096,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4224,"slots":null}}}}},"staleTime":300,"buildId":"8c0a64a0889e"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"(site)","param":null,"prefetchHints":4096,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4224,"slots":null}}}}},"staleTime":300,"buildId":"481836a8d893"}

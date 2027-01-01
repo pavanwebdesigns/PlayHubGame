@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Night Lane: speed practice game | PlayHub Brain</title>
+    <meta name="description" content="Read a road sign in a flash and take the open lane. A free speed practice game." />
+    <link rel="canonical" href="https://playhubplace.com/brain/games/night-lane/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PlayHub Brain" />
+    <meta property="og:title" content="Night Lane: speed practice game" />
+    <meta property="og:description" content="Read a road sign in a flash and take the open lane. A free speed practice game." />
+    <meta property="og:url" content="https://playhubplace.com/brain/games/night-lane/" />
+    <meta property="og:image" content="https://playhubplace.com/brain/share/night-lane.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Remove at launch -->
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#140b33" />
+    <link rel="icon" href="/brain/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/brain/touch-icon.png" />
+    <link rel="preload" href="/brain/fonts/anek-600.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="module" crossorigin src="/brain/assets/settings-B4Y-KOZg.js"></script>
+    <script type="module" crossorigin src="/brain/assets/game-card-eC0Yd1xw.js"></script>
+    <script type="module" crossorigin src="/brain/assets/skills-CMsBDMdz.js"></script>
+    <script type="module" crossorigin src="/brain/assets/game-BpzrlZEj.js"></script>
+    <link rel="stylesheet" crossorigin href="/brain/assets/settings-ByZt5KJF.css">
+    <link rel="stylesheet" crossorigin href="/brain/assets/game-DxPC7xfV.css">
+  </head>
+  <body data-game="night-lane">
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="wrap bar">
+      <a class="brand" href="/brain/"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="11" height="11" rx="3" fill="#3a2d78"/><rect x="14" y="1" width="11" height="11" rx="3" fill="#ffb43a"/><rect x="1" y="14" width="11" height="11" rx="3" fill="#ffb43a"/><rect x="14" y="14" width="11" height="11" rx="3" fill="#3a2d78"/></svg>PlayHub Brain</a>
+      <div class="bar-end">
+        <nav class="tabs" aria-label="Main">
+          <a href="/brain/">Home</a>
+          <a href="/brain/games/" aria-current="true">Games</a>
+          <a href="/brain/progress/">Progress</a>
+        </nav>
+        <button class="icon-btn" id="open-settings" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+      </div>
+    </header>
+
+    <main id="content">
+      <section class="hero">
+        <img class="hero-art" src="/brain/art/night-lane.svg" alt="" width="720" height="400" />
+        <div class="wrap hero-in">
+          <a class="crumb" href="/brain/games/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Games</a>
+          <span class="skill" data-skill="speed"><img src="/brain/art/brain-speed.svg" alt="" width="30" height="25" />Speed</span>
+          <h1>Night Lane</h1>
+          <p class="lead">Read a sign in a flash, then take the open lane.</p>
+          <button class="btn btn-start" id="start" type="button">Start</button>
+        </div>
+      </section>
+      <div class="wrap game">
+        <div class="game-info">
+          <div class="beat" id="beat" hidden></div>
+          <dl class="stats scores" id="stats" hidden></dl>
+        </div>
+        <section class="uses" data-skill="speed">
+          <img src="/brain/art/brain-speed.svg" alt="Side view of a brain with two areas lit: back and middle strip" width="220" height="182" />
+          <div>
+            <h2>You practise speed</h2>
+            <p>Reading a sign quickly and acting on it.</p>
+            <ul class="parts">
+              <li><strong>Back</strong> sees the sign</li>
+              <li><strong>Middle strip</strong> starts the move</li>
+            </ul>
+            <p class="muted small">Brain scans show these areas at work during tasks like this one. That does not mean a game changes them. <a href="https://www.ajnr.org/content/24/10/1967">Read the study</a></p>
+          </div>
+        </section>
+        <section class="how">
+          <h2>How to play</h2>
+          <ol class="steps">
+          <li>
+            <img src="/brain/art/lane-1-read.svg" alt="" width="220" height="220" />
+            <div>
+              <h3>Read the sign</h3>
+              <p class="muted">Three signs flash over the road. The green arrow marks the open lane.</p>
+            </div>
+          </li>
+          <li>
+            <img src="/brain/art/lane-2-move.svg" alt="" width="220" height="220" />
+            <div>
+              <h3>Take the lane</h3>
+              <p class="muted">The barriers appear at the last moment, so trust the sign and move early.</p>
+            </div>
+          </li>
+          <li>
+            <img src="/brain/art/lane-3-faster.svg" alt="" width="220" height="220" />
+            <div>
+              <h3>Read faster</h3>
+              <p class="muted">The road speeds up every 10 seconds, and each sign you get right makes the next one shorter.</p>
+            </div>
+          </li>
+          </ol>
+        </section>
+        <section class="facts">
+          <h2>Good to know</h2>
+        <p class="muted">A run is 60 seconds. Your result is how briefly a sign can flash and still be read, in milliseconds. Lower is better.</p>
+        <p class="muted">On a phone, tap the left, middle or right of the road to go to that lane. On a keyboard, use the left and right arrow keys. P pauses the game.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <p>Practice games made by PlayHubPlace. Free, no login.</p>
+        <nav class="foot-links" aria-label="More">
+          <a href="https://playhubplace.com/">Free games</a>
+          <a href="/brain/privacy/">Privacy</a>
+          <a href="https://playhubplace.com/contact/">Contact</a>
+        </nav>
+      </div>
+    </footer>
+
+    <nav class="tabbar" aria-label="Main">
+      <a href="/brain/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Home</a>
+      <a href="/brain/games/" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Games</a>
+      <a href="/brain/progress/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9"/></svg>Progress</a>
+    </nav>
+  </body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Lit Windows: memory practice game | PlayHub Brain</title>
+    <meta name="description" content="Watch which windows light up for two seconds, then tap them back. A free 12-floor memory practice game." />
+    <link rel="canonical" href="https://playhubplace.com/brain/games/lit-windows/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PlayHub Brain" />
+    <meta property="og:title" content="Lit Windows: memory practice game" />
+    <meta property="og:description" content="Watch which windows light up for two seconds, then tap them back. A free 12-floor memory practice game." />
+    <meta property="og:url" content="https://playhubplace.com/brain/games/lit-windows/" />
+    <meta property="og:image" content="https://playhubplace.com/brain/share/lit-windows.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Remove at launch -->
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#140b33" />
+    <link rel="icon" href="/brain/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/brain/touch-icon.png" />
+    <link rel="preload" href="/brain/fonts/anek-600.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="module" crossorigin src="/brain/assets/settings-B4Y-KOZg.js"></script>
+    <script type="module" crossorigin src="/brain/assets/game-card-eC0Yd1xw.js"></script>
+    <script type="module" crossorigin src="/brain/assets/skills-CMsBDMdz.js"></script>
+    <script type="module" crossorigin src="/brain/assets/game-BpzrlZEj.js"></script>
+    <link rel="stylesheet" crossorigin href="/brain/assets/settings-ByZt5KJF.css">
+    <link rel="stylesheet" crossorigin href="/brain/assets/game-DxPC7xfV.css">
+  </head>
+  <body data-game="lit-windows">
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="wrap bar">
+      <a class="brand" href="/brain/"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="11" height="11" rx="3" fill="#3a2d78"/><rect x="14" y="1" width="11" height="11" rx="3" fill="#ffb43a"/><rect x="1" y="14" width="11" height="11" rx="3" fill="#ffb43a"/><rect x="14" y="14" width="11" height="11" rx="3" fill="#3a2d78"/></svg>PlayHub Brain</a>
+      <div class="bar-end">
+        <nav class="tabs" aria-label="Main">
+          <a href="/brain/">Home</a>
+          <a href="/brain/games/" aria-current="true">Games</a>
+          <a href="/brain/progress/">Progress</a>
+        </nav>
+        <button class="icon-btn" id="open-settings" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+      </div>
+    </header>
+
+    <main id="content">
+      <section class="hero">
+        <img class="hero-art" src="/brain/art/lit-windows.svg" alt="" width="720" height="400" />
+        <div class="wrap hero-in">
+          <a class="crumb" href="/brain/games/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Games</a>
+          <span class="skill" data-skill="memory"><img src="/brain/art/brain-memory.svg" alt="" width="30" height="25" />Memory</span>
+          <h1>Lit Windows</h1>
+          <p class="lead">Watch which windows light up, then tap them back. 12 floors, about 2 minutes.</p>
+          <button class="btn btn-start" id="start" type="button">Start</button>
+        </div>
+      </section>
+      <div class="wrap game">
+        <div class="game-info">
+          <div class="beat" id="beat" hidden></div>
+          <dl class="stats scores" id="stats" hidden></dl>
+        </div>
+        <section class="uses" data-skill="memory">
+          <img src="/brain/art/brain-memory.svg" alt="Side view of a brain with two areas lit: front and upper back" width="220" height="182" />
+          <div>
+            <h2>You practise memory</h2>
+            <p>Holding a picture in mind after it is gone.</p>
+            <ul class="parts">
+              <li><strong>Front</strong> keeps the pattern in mind</li>
+              <li><strong>Upper back</strong> keeps track of where each window was</li>
+            </ul>
+            <p class="muted small">Brain scans show these areas at work during tasks like this one. That does not mean a game changes them. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4753308/">Read the study</a></p>
+          </div>
+        </section>
+        <section class="how">
+          <h2>How to play</h2>
+          <ol class="steps">
+          <li>
+            <img src="/brain/art/lit-1-watch.svg" alt="" width="220" height="220" />
+            <div>
+              <h3>Watch</h3>
+              <p class="muted">Some windows light up yellow for 2 seconds. Remember where they are.</p>
+            </div>
+          </li>
+          <li>
+            <img src="/brain/art/lit-2-tap.svg" alt="" width="220" height="220" />
+            <div>
+              <h3>Tap them back</h3>
+              <p class="muted">The windows go dark. Tap the ones that were lit, in any order. There is no time limit.</p>
+            </div>
+          </li>
+          <li>
+            <img src="/brain/art/lit-3-climb.svg" alt="" width="220" height="220" />
+            <div>
+              <h3>Build your tower</h3>
+              <p class="muted">A floor with no mistakes gives you one more window next time. The windows you missed stay dark.</p>
+            </div>
+          </li>
+          </ol>
+        </section>
+        <section class="facts">
+          <h2>Good to know</h2>
+        <p class="muted">From floor 5, pink windows with blinds light up too. They are a trick, so tap only the yellow ones.</p>
+        <p class="muted">Each correct window scores 100. A floor with no mistakes adds 50 for every window on it.</p>
+        <p class="muted">On a keyboard, move with the arrow keys and press Enter to tap. P pauses the game.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <p>Practice games made by PlayHubPlace. Free, no login.</p>
+        <nav class="foot-links" aria-label="More">
+          <a href="https://playhubplace.com/">Free games</a>
+          <a href="/brain/privacy/">Privacy</a>
+          <a href="https://playhubplace.com/contact/">Contact</a>
+        </nav>
+      </div>
+    </footer>
+
+    <nav class="tabbar" aria-label="Main">
+      <a href="/brain/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Home</a>
+      <a href="/brain/games/" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Games</a>
+      <a href="/brain/progress/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9"/></svg>Progress</a>
+    </nav>
+  </body>
+</html>
