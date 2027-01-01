@@ -34,6 +34,8 @@ Hostinger's Git deployment tracks the branch `deploy`, never `main`. `main` is t
 
 Merging into `main` runs Publish, and that updates the live site. Hostinger pulls `deploy` from its webhook. Do not point Hostinger at `main`, and do not force-push `deploy`.
 
+Publish copies the `live-build` branch of PlayHubBrain into `out/brain`. If that fails, nothing is published.
+
 The commit on `deploy` from before this rebuild is the tag `pre-rebuild`. Create it once, from the deploy branch, and push the tag:
 
 ```bash

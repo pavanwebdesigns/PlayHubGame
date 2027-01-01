@@ -94,6 +94,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx tsx scripts/push-catalog-snapshot.ts
 
+      - name: Add the brain games
+        env:
+          BRAIN_DEPLOY_KEY: ${{ secrets.BRAIN_DEPLOY_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/add-brain.sh
+
       - name: Guard checks
         id: guard
         run: |
@@ -270,6 +276,8 @@ jobs:
           check "https://playhubplace.com/apple-touch-icon.png"
           check "https://playhubplace.com/favicon.svg"
           check "https://playhubplace.com/favicon.ico"
+          check "https://playhubplace.com/brain/"
+          check "https://playhubplace.com/brain/games/lit-windows/"
           manifest=$(curl -fsS --max-time 20 "https://playhubplace.com/manifest.webmanifest")
           printf '%s' "$manifest" | grep -F -q '"/icon-maskable-512.png"'
           printf '%s' "$manifest" | grep -F -q '"maskable"'
