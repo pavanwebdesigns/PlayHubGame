@@ -233,18 +233,22 @@ jobs:
         id: smoke
         run: |
           set -euo pipefail
-          js='${{ steps.guard.outputs.js }}'
-          deadline=$((SECONDS + 300))
+          # Hostinger looks for a new build every 5 minutes. Old script names can stay the same for
+          # weeks, so compare the live pages with the ones built here, byte for byte.
+          same() {
+            curl -fsS --max-time 20 -H 'Cache-Control: no-cache' "https://playhubplace.com/$1" -o /tmp/live.html && cmp -s /tmp/live.html "out/$1index.html"
+          }
+          deadline=$((SECONDS + 900))
           ok=0
           while [ "$SECONDS" -lt "$deadline" ]; do
-            html=$(curl -fsS --max-time 20 "https://playhubplace.com/" || true)
-            if printf '%s' "$html" | grep -F "$js" >/dev/null; then
+            if same "" && same "new/" && same "brain/"; then
               ok=1
               break
             fi
-            echo "Live HTML does not reference $js yet."
-            sleep 15
+            echo "The live pages are not this build yet."
+            sleep 20
           done
+          html=$(curl -fsS --max-time 20 "https://playhubplace.com/" || true)
           check() {
             code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 20 "$1" || true)
             echo "$1 $code"
@@ -254,7 +258,7 @@ jobs:
             fi
           }
           if [ "$ok" -ne 1 ]; then
-            echo "The live homepage still does not reference $js after 5 minutes. In hPanel, set Git to branch deploy (never main), flush the CDN cache, then re-run this workflow."
+            echo "The live site is still not this build after 15 minutes. In hPanel, check the cron job that runs playhub-update.sh and read ~/playhub-update.log, then re-run this workflow."
             echo "result=fail" >> "$GITHUB_OUTPUT"
             exit 1
           fi
@@ -309,7 +313,7 @@ jobs:
               exit 1
               ;;
           esac
-          echo "Homepage references $js and the smoke URLs returned 200."
+          echo "The live pages are this build, and the smoke URLs returned 200."
           echo "result=pass" >> "$GITHUB_OUTPUT"
 
       - name: Job summary
