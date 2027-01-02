@@ -15,14 +15,15 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="color-scheme" content="only dark" />
     <meta name="theme-color" content="#140b33" />
     <link rel="icon" href="/brain/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/brain/touch-icon.png" />
     <link rel="preload" href="/brain/fonts/anek-600.woff2" as="font" type="font/woff2" crossorigin />
-    <script type="module" crossorigin src="/brain/assets/index-B4Ovg6vU.js"></script>
-    <link rel="modulepreload" crossorigin href="/brain/assets/settings-rhAu5qi0.js">
-    <link rel="modulepreload" crossorigin href="/brain/assets/game-card-TODeU_6-.js">
-    <link rel="stylesheet" crossorigin href="/brain/assets/settings-B7ij3gGm.css">
+    <script type="module" crossorigin src="/brain/assets/index-rms-nH8d.js"></script>
+    <link rel="modulepreload" crossorigin href="/brain/assets/settings-e96D4lnS.js">
+    <link rel="modulepreload" crossorigin href="/brain/assets/game-card-DsZcIJ4e.js">
+    <link rel="stylesheet" crossorigin href="/brain/assets/settings-BeZ_XOH0.css">
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -44,8 +45,13 @@
         <h1>Games</h1>
         <p class="lead">Each game practises one skill. We make every game here ourselves.</p>
       </div>
+      <div class="game-find">
+        <label class="field-label" for="game-find">Find a game</label>
+        <input class="field" id="game-find" type="search" maxlength="40" autocomplete="off" placeholder="Name or skill, such as chess or memory" />
+        <p class="muted" id="game-find-note" role="status"></p>
+      </div>
       <div class="cards" id="all-games"></div>
-      <p class="note" style="margin-top: 28px">Want something lighter? <a href="https://playhubplace.com/">Play free games on PlayHubPlace</a></p>
+      <p class="note" style="margin-top: 28px">Want something lighter? <a href="https://playhubplace.com/free-games/">Play free games on PlayHubPlace</a></p>
     </main>
 
     <footer class="foot">
