@@ -1,1 +1,0 @@
-import{i as n,a as r,l as o,n as i,G as l}from"./settings-DD1KU2Oe.js";import{g as d}from"./game-card-ybls1Ro9.js";function s(){const e=new Date,{games:t}=o();i("#all-games").replaceChildren(...l.map(a=>d(a,t[a.slug],e,a.status==="live")))}s();n(s);r(s);
