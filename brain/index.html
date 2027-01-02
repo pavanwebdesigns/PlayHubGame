@@ -4,29 +4,27 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>PlayHub Brain: free brain practice games</title>
-    <meta name="description" content="Twelve short games for memory, attention, speed, math, flexibility and reasoning. Free, no login, for children and adults." />
-    <link rel="canonical" href="https://playhubplace.com/brain/" />
+    <meta name="description" content="Twelve short games for memory, attention, speed, math, flexibility and reasoning. Free, no login needed, for children and adults." />
+    <link rel="canonical" href="https://playhubplace.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PlayHub Brain" />
     <meta property="og:title" content="PlayHub Brain: free brain practice games" />
-    <meta property="og:description" content="Twelve short games for memory, attention, speed, math, flexibility and reasoning. Free, no login, for children and adults." />
-    <meta property="og:url" content="https://playhubplace.com/brain/" />
+    <meta property="og:description" content="Twelve short games for memory, attention, speed, math, flexibility and reasoning. Free, no login needed, for children and adults." />
+    <meta property="og:url" content="https://playhubplace.com/" />
     <meta property="og:image" content="https://playhubplace.com/brain/share/home.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <!-- Remove at launch -->
-    <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#140b33" />
     <link rel="icon" href="/brain/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/brain/touch-icon.png" />
     <link rel="preload" href="/brain/fonts/anek-600.woff2" as="font" type="font/woff2" crossorigin />
-    <script type="module" crossorigin src="/brain/assets/index-5lQIaeYB.js"></script>
-    <link rel="modulepreload" crossorigin href="/brain/assets/settings-B4Y-KOZg.js">
-    <link rel="modulepreload" crossorigin href="/brain/assets/game-card-eC0Yd1xw.js">
-    <link rel="modulepreload" crossorigin href="/brain/assets/skills-CMsBDMdz.js">
-    <link rel="modulepreload" crossorigin href="/brain/assets/practice-days-oNzlQjxK.js">
-    <link rel="stylesheet" crossorigin href="/brain/assets/settings-ByZt5KJF.css">
+    <script type="module" crossorigin src="/brain/assets/index-B7tXFP3h.js"></script>
+    <link rel="modulepreload" crossorigin href="/brain/assets/settings-DD1KU2Oe.js">
+    <link rel="modulepreload" crossorigin href="/brain/assets/game-card-ybls1Ro9.js">
+    <link rel="modulepreload" crossorigin href="/brain/assets/skills-CNplR9q-.js">
+    <link rel="modulepreload" crossorigin href="/brain/assets/practice-days-C3FuMeKa.js">
+    <link rel="stylesheet" crossorigin href="/brain/assets/settings-DDK7y7No.css">
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -38,6 +36,7 @@
           <a href="/brain/games/">Games</a>
           <a href="/brain/progress/">Progress</a>
         </nav>
+        <button class="icon-btn face-btn" id="open-players" type="button" aria-label="Who is here"></button>
         <button class="icon-btn" id="open-settings" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
       </div>
     </header>
@@ -51,10 +50,11 @@
             <a class="btn" href="/brain/games/hungry-ducks/">Start with Hungry Ducks</a>
             <a class="btn btn-quiet" href="#by-skill">See all games</a>
           </div>
+          <button class="text-btn" id="welcome-sign-in" type="button" hidden>Sign in to save your progress</button>
           <ul class="facts-row">
-            <li>No login</li>
+            <li>No login needed</li>
             <li>A game takes 1 to 5 minutes</li>
-            <li>Your progress stays on this device</li>
+            <li>Your scores are saved as you play</li>
           </ul>
         </div>
         <div class="tower">
@@ -73,6 +73,7 @@
         <div id="next-games">
           <h2 class="row-title">Next for you</h2>
           <div class="cards" id="today-cards"></div>
+          <div id="focus"></div>
         </div>
       </section>
 
@@ -105,9 +106,10 @@
 
     <footer class="foot">
       <div class="wrap foot-in">
-        <p>Practice games made by PlayHubPlace. Free, no login.</p>
+        <p>Practice games made by PlayHubPlace. Free, with or without an account.</p>
         <nav class="foot-links" aria-label="More">
-          <a href="https://playhubplace.com/">Free games</a>
+          <a href="https://playhubplace.com/free-games/">Free games</a>
+          <a href="/brain/feedback/">Feedback</a>
           <a href="/brain/privacy/">Privacy</a>
           <a href="https://playhubplace.com/contact/">Contact</a>
         </nav>

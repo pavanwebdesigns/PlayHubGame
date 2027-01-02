@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://playhubplace.com/brain/</loc></url>
   <url><loc>https://playhubplace.com/brain/games/</loc></url>
   <url><loc>https://playhubplace.com/brain/games/hungry-ducks/</loc></url>
   <url><loc>https://playhubplace.com/brain/games/fair-share/</loc></url>
@@ -14,5 +13,6 @@
   <url><loc>https://playhubplace.com/brain/games/last-bus/</loc></url>
   <url><loc>https://playhubplace.com/brain/games/robot-cafe/</loc></url>
   <url><loc>https://playhubplace.com/brain/games/night-train/</loc></url>
+  <url><loc>https://playhubplace.com/brain/feedback/</loc></url>
   <url><loc>https://playhubplace.com/brain/privacy/</loc></url>
 </urlset>

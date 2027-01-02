@@ -4,26 +4,24 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Privacy | PlayHub Brain</title>
-    <meta name="description" content="No account, no ads and no tracking in the PlayHub Brain games. Your scores stay on your device." />
+    <meta name="description" content="No ads and no tracking in the PlayHub Brain games. Play without an account, or save your scores in one and delete them any time." />
     <link rel="canonical" href="https://playhubplace.com/brain/privacy/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PlayHub Brain" />
     <meta property="og:title" content="Privacy" />
-    <meta property="og:description" content="No account, no ads and no tracking in the PlayHub Brain games. Your scores stay on your device." />
+    <meta property="og:description" content="No ads and no tracking in the PlayHub Brain games. Play without an account, or save your scores in one and delete them any time." />
     <meta property="og:url" content="https://playhubplace.com/brain/privacy/" />
     <meta property="og:image" content="https://playhubplace.com/brain/share/home.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <!-- Remove at launch -->
-    <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#140b33" />
     <link rel="icon" href="/brain/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/brain/touch-icon.png" />
     <link rel="preload" href="/brain/fonts/anek-600.woff2" as="font" type="font/woff2" crossorigin />
-    <script type="module" crossorigin src="/brain/assets/settings-B4Y-KOZg.js"></script>
-    <script type="module" crossorigin src="/brain/assets/plain-BhskNJze.js"></script>
-    <link rel="stylesheet" crossorigin href="/brain/assets/settings-ByZt5KJF.css">
+    <script type="module" crossorigin src="/brain/assets/settings-DD1KU2Oe.js"></script>
+    <script type="module" crossorigin src="/brain/assets/plain-Bj0INdGa.js"></script>
+    <link rel="stylesheet" crossorigin href="/brain/assets/settings-DDK7y7No.css">
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -35,6 +33,7 @@
           <a href="/brain/games/">Games</a>
           <a href="/brain/progress/">Progress</a>
         </nav>
+        <button class="icon-btn face-btn" id="open-players" type="button" aria-label="Who is here"></button>
         <button class="icon-btn" id="open-settings" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
       </div>
     </header>
@@ -45,14 +44,25 @@
         <p class="lead">You can play every game here without telling us who you are.</p>
       </div>
       <ul class="promise">
-        <li><strong>No account</strong> We do not ask for your name, age or email.</li>
+        <li><strong>No account needed</strong> Every game works without one. Then your scores stay on your device and we cannot see them.</li>
         <li><strong>No ads, no tracking</strong> These games show no ads, set no cookies and use no analytics.</li>
-        <li><strong>Scores stay with you</strong> They are saved on your device. We cannot see them.</li>
+        <li><strong>You can delete it all</strong> One button deletes an account with everything in it.</li>
       </ul>
       <div class="prose">
-        <h2>What is saved on your device</h2>
-        <p>Your browser keeps your scores, the levels you passed, the days you practised, an open chess game, and your settings for sound, music and vibration. This is called local storage. It is not sent to us.</p>
-        <p>To delete your scores and days, open Settings and press &ldquo;Clear my progress&rdquo;. To delete everything, clear the data of playhubplace.com in your browser. If you use another phone or browser, you start from zero there.</p>
+        <h2>If you play without an account</h2>
+        <p>Your browser keeps your scores, the levels you passed, the days you practised, an open chess game, your nickname and picture, and your settings for sound, music and vibration. This is called local storage. It is not sent to us.</p>
+        <p>To delete your scores and days, open Settings and press &ldquo;Clear my progress&rdquo;. To delete everything, clear the data of playhubplace.com in your browser.</p>
+
+        <h2>If you make an account</h2>
+        <p>Accounts are for people who are 18 or older, so we ask for your age group and not for your birthday. You sign in with Google. Google tells us your email address, your name and the address of your profile picture, and a number that stands for your Google account. We use them only to sign you in. Google also learns that you signed in here, and its own privacy policy applies to that. Its code loads only when you open the sign-in window.</p>
+        <p>In your account we save the nickname, picture, age group and favourite skills of each adult player, every finished game with its score and time, the levels passed, an open chess game and the days of practice. We use this to show your progress on all your devices. We also count totals, such as how often a game is played, to make the games better. The age group lets you compare your points with people your age. Comparisons show only how a whole group of at least 50 people did, never one person. We do not sell your data and we do not show your name or scores to other players.</p>
+        <p>The data is kept by Supabase, the company that runs our database, on servers in Mumbai, India. We keep it until you delete it.</p>
+
+        <h2>If you write to us</h2>
+        <p>With the <a href="/brain/feedback/">feedback form</a> we get your message, the game it is about, and your email address if you give it. If you are signed in, the message is also tied to your account. We use it only to answer you and to make the games better. Ask us and we will delete it. Messages of an account go when the account is deleted.</p>
+
+        <h2>Your choices</h2>
+        <p>On the <a href="/brain/account/">account page</a> you can sign out or delete your account. If you want a copy of your data, write to us. Deleting removes your login, players and scores from our database at once. Safety copies made by Supabase can hold them for a short time after that.</p>
 
         <h2>What our hosting company sees</h2>
         <p>Like every website, this one runs on a server. Our hosting company, Hostinger, may keep technical records of visits, such as the IP address, the time and the page. They are used to run the site and keep it safe. We do not use them to find out who you are.</p>
@@ -61,25 +71,26 @@
         <p>You can send a friend a game or a challenge. The message holds a link and your score, and nothing else about you. It is sent only when you choose to share it, in the app you choose.</p>
 
         <h2>Children</h2>
-        <p>Some games here are good for children. Because we do not ask for personal details, a child can play without giving us any. If you think a child has sent us personal details, for example by email, write to us and we will delete them.</p>
+        <p>Some games here are good for children. A child can play without an account, and then nothing is sent to us. An adult with an account can add a player under 18. We ask for the age group only to keep that player out of our database and to offer easier games first. The nickname, age group and scores stay on that device. If you think a child has sent us personal details, write to us and we will delete them.</p>
 
         <h2>Links to other sites</h2>
-        <p>Some links leave these games: studies about the brain, and the free games on PlayHubPlace. Those games are made by other companies and have their own rules about cookies and data. This page is only about the games under playhubplace.com/brain.</p>
+        <p>Some links leave these games: studies about the brain, and the free games on PlayHubPlace. Those games are made by other companies and have their own rules about cookies and data. This page is about the brain practice games: the start page of playhubplace.com and everything under playhubplace.com/brain.</p>
 
         <h2>If this changes</h2>
-        <p>If we ever add accounts, ads or analytics to these games, we will change this page first and say so here.</p>
+        <p>If we ever add ads or analytics to these games, or save anything else, we will change this page first and say so here.</p>
 
         <h2>Questions</h2>
         <p>Write to <a href="mailto:info@playhubplace.com">info@playhubplace.com</a>.</p>
-        <p class="muted small">Last changed: 1 January 2027</p>
+        <p class="muted small">Last changed: 2 January 2027</p>
       </div>
     </main>
 
     <footer class="foot">
       <div class="wrap foot-in">
-        <p>Practice games made by PlayHubPlace. Free, no login.</p>
+        <p>Practice games made by PlayHubPlace. Free, with or without an account.</p>
         <nav class="foot-links" aria-label="More">
-          <a href="https://playhubplace.com/">Free games</a>
+          <a href="https://playhubplace.com/free-games/">Free games</a>
+          <a href="/brain/feedback/">Feedback</a>
           <a href="/brain/privacy/" aria-current="page">Privacy</a>
           <a href="https://playhubplace.com/contact/">Contact</a>
         </nav>
