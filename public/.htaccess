@@ -37,6 +37,13 @@ AddType image/webp .webp
     RewriteCond %{QUERY_STRING} (?:^|&)page=tool-[A-Za-z0-9-]+(?:&|$)
     RewriteRule ^$ https://workutilities.com/? [R=301,L]
 
+    # Old game addresses such as /?page=game&game=737HCH. The page there knows the new ones.
+    RewriteCond %{QUERY_STRING} (?:^|&)page=game(?:&|$)
+    RewriteRule ^$ https://%{HTTP_HOST}/free-games/ [R=302,L]
+
+    # PlayHub Brain is the start page, so it has one address and not two.
+    RewriteRule ^brain/?$ https://%{HTTP_HOST}/ [R=302,L]
+
     RewriteRule ^_next/static/ - [E=LONG_CACHE:1]
 </IfModule>
 

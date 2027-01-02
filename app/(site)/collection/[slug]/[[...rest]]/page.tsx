@@ -1,3 +1,4 @@
+import { GAMES_HOME } from '@/config/site';
 import { notFound } from 'next/navigation';
 import { GameListing } from '@/components/listing/GameListing';
 import { COLLECTIONS, visibleCollections } from '@/config/collections';
@@ -77,7 +78,7 @@ export default async function CollectionPage({
       pages={pages}
       base={`/collection/${slug}`}
       crumbs={[
-        { href: '/', label: 'Home' },
+        { href: GAMES_HOME, label: 'Home' },
         { href: `/collection/${slug}/`, label: collection.name },
       ]}
     />

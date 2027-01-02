@@ -1,4 +1,4 @@
-import { SITE_NAME } from '@/config/site';
+import { GAMES_HOME, SITE_NAME } from '@/config/site';
 
 const LINKS = [
   { href: '/new/', label: 'New' },
@@ -15,7 +15,7 @@ export function SiteHeader() {
         className="mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-4 py-3"
         aria-label="Main"
       >
-        <a href="/" className="min-h-11 px-3 py-2 text-lg font-medium text-ink">
+        <a href={GAMES_HOME} className="min-h-11 px-3 py-2 text-lg font-medium text-ink">
           {SITE_NAME}
         </a>
         {LINKS.map((link) => (

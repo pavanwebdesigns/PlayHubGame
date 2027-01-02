@@ -71,6 +71,7 @@ export function track(event: AnalyticsEvent): void {
 export function pageType(pathname: string): string {
   if (pathname === '/' || pathname === '') return 'home';
   const segment = pathname.split('/').filter(Boolean)[0] ?? 'other';
+  if (segment === 'free-games') return 'home';
   if (segment === 'game') return 'game';
   if (segment === 'category') return 'category';
   if (segment === 'originals') return 'original';

@@ -1,3 +1,4 @@
+import { GAMES_HOME } from '@/config/site';
 import { notFound } from 'next/navigation';
 import { GameListing } from '@/components/listing/GameListing';
 import { HUB_NAMES, HUB_SLUGS, type HubSlug } from '@/config/taxonomy';
@@ -80,7 +81,7 @@ export default async function CategoryPage({
       base={`/category/${hub}`}
       tags={rawTags(all)}
       crumbs={[
-        { href: '/', label: 'Home' },
+        { href: GAMES_HOME, label: 'Home' },
         { href: `/category/${hub}/`, label: name },
       ]}
     />

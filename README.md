@@ -36,7 +36,7 @@ Merging into `main` runs Publish, and that updates the live site. A Hostinger cr
 
 **Warning:** Do not connect this repo in hPanel Git or use "Change repository" there. Hostinger deletes files that are not in the repo, and `public_html` also holds the folders `breath`, `preview` and `try`.
 
-Publish copies the `live-build` branch of PlayHubBrain into `out/brain`. If that fails, nothing is published.
+On the live site, `/` is the home page of PlayHub Brain and `/free-games/` is the home page of the free games. `scripts/add-brain.sh` does this while publishing: it copies the `live-build` branch of PlayHubBrain into `out/brain`, then puts the PlayHub Brain home page at `out/index.html`. A local build still serves the free games at `/`. If `scripts/add-brain.sh` fails, nothing is published.
 
 The commit on `deploy` from before this rebuild is the tag `pre-rebuild`. Create it once, from the deploy branch, and push the tag:
 

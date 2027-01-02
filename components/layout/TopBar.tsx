@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useSiteIcons } from '@/components/icons/IconProvider';
-import { SITE_NAME } from '@/config/site';
+import { GAMES_HOME, SITE_NAME } from '@/config/site';
 
 export function TopBar({ preview = false }: { preview?: boolean }) {
   const icons = useSiteIcons();
@@ -56,7 +56,7 @@ export function TopBar({ preview = false }: { preview?: boolean }) {
       data-preview={preview ? 'static' : undefined}
       data-hidden={hidden ? 'true' : 'false'}
     >
-      <a href="/" className="font-display text-display-xs text-ink">
+      <a href={GAMES_HOME} className="font-display text-display-xs text-ink">
         {SITE_NAME}
       </a>
       <a
