@@ -147,7 +147,7 @@ jobs:
               console.error("737HCH does not map to prism-match-3d");
               process.exit(1);
             }
-            const home = readFileSync("out/index.html", "utf8");
+            const home = readFileSync("out/free-games/index.html", "utf8");
             if (!home.includes("/data/legacy-ids.json")) {
               console.error("Home HTML is missing the legacy game redirect.");
               process.exit(1);
@@ -161,7 +161,7 @@ jobs:
           fi
           js=$(node scripts/main-js.mjs)
           if [ -z "$js" ]; then
-            echo "Could not find a /_next/static script in out/index.html."
+            echo "Could not find a /_next/static script in out/free-games/index.html."
             exit 1
           fi
           echo "js=$js" >> "$GITHUB_OUTPUT"
@@ -241,14 +241,14 @@ jobs:
           deadline=$((SECONDS + 900))
           ok=0
           while [ "$SECONDS" -lt "$deadline" ]; do
-            if same "" && same "new/" && same "brain/"; then
+            if same "" && same "free-games/" && same "brain/games/"; then
               ok=1
               break
             fi
             echo "The live pages are not this build yet."
             sleep 20
           done
-          html=$(curl -fsS --max-time 20 "https://playhubplace.com/" || true)
+          html=$(curl -fsS --max-time 20 "https://playhubplace.com/free-games/" || true)
           check() {
             code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 20 "$1" || true)
             echo "$1 $code"
@@ -280,7 +280,9 @@ jobs:
           check "https://playhubplace.com/apple-touch-icon.png"
           check "https://playhubplace.com/favicon.svg"
           check "https://playhubplace.com/favicon.ico"
-          check "https://playhubplace.com/brain/"
+          check "https://playhubplace.com/free-games/"
+          check "https://playhubplace.com/brain/games/"
+          check "https://playhubplace.com/brain/privacy/"
           check "https://playhubplace.com/brain/games/lit-windows/"
           manifest=$(curl -fsS --max-time 20 "https://playhubplace.com/manifest.webmanifest")
           printf '%s' "$manifest" | grep -F -q '"/icon-maskable-512.png"'

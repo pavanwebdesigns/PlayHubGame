@@ -1,3 +1,4 @@
+import { GAMES_HOME } from '@/config/site';
 import { SiteChrome } from '@/components/layout/SiteChrome';
 import { Row } from '@/components/game/Row';
 import { Icon } from '@/components/icons/Icon';
@@ -33,7 +34,7 @@ export default function NotFound() {
         <div className="mt-8">
           <Row
             title="Today’s picks"
-            href="/"
+            href={GAMES_HOME}
             games={picks}
             previous={<Icon name="chevron-left" />}
             next={<Icon name="chevron-right" />}

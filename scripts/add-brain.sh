@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Copy the built PlayHub Brain games into out/brain, so they go live with this site.
+# Copy the built PlayHub Brain games into out/brain, and make their home page the start page of the site.
+# The home page of the free games is /free-games/.
 # The games live in PlayHubBrain. Its "Live build" workflow puts the built files on live-build.
 # Any problem stops the publish: the site that is already live then stays as it is.
 set -euo pipefail
@@ -33,6 +34,14 @@ for file in index.html .htaccess 404.html privacy/index.html games/index.html; d
     exit 1
   fi
 done
+if ! grep -q '<link rel="canonical" href="https://playhubplace.com/" />' "$WORK/brain/index.html"; then
+  echo "The brain home page does not say that it is the start page."
+  exit 1
+fi
+if [ ! -f out/free-games/index.html ]; then
+  echo "out/free-games/index.html is missing, so the free games would have no home page."
+  exit 1
+fi
 if ! grep -q '/brain/assets/' "$WORK/brain/index.html"; then
   echo "The brain games were not built for /brain/."
   exit 1
@@ -40,4 +49,9 @@ fi
 
 mkdir out/brain
 cp -a "$WORK/brain/." out/brain/
+cp out/brain/index.html out/index.html
+# The search engines find the brain pages through the same index as the others.
+sed -i 's#</sitemapindex>#  <sitemap><loc>https://playhubplace.com/brain/sitemap.xml</loc></sitemap>\n</sitemapindex>#' out/sitemap.xml
+grep -q 'brain/sitemap.xml' out/sitemap.xml
+test -f out/brain/sitemap.xml
 echo "Added $(find out/brain -type f | wc -l | tr -d ' ') files to out/brain."

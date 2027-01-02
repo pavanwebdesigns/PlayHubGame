@@ -105,7 +105,7 @@ jobs:
           fi
           js=$(node scripts/main-js.mjs)
           if [ -z "$js" ]; then
-            echo "Could not find a /_next/static script in out/index.html."
+            echo "Could not find a /_next/static script in out/free-games/index.html."
             exit 1
           fi
           echo "js=$js" >> "$GITHUB_OUTPUT"

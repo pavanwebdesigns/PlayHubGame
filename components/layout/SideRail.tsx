@@ -1,3 +1,4 @@
+import { GAMES_HOME } from '@/config/site';
 import { COLLECTION_ICONS, HUB_ICONS } from '@/components/game/hub-icons';
 import { Icon } from '@/components/icons/Icon';
 import type { IconName } from '@/components/icons/glyphs';
@@ -23,7 +24,7 @@ export function SideRail({
       collapseIcon={<Icon name="chevrons-left" />}
       expandIcon={<Icon name="chevrons-right" />}
     >
-      <RailLink href="/" label="Home" icon="house" />
+      <RailLink href={GAMES_HOME} label="Home" icon="house" />
       <RailLink href="/new/" label="New" icon="sparkles" />
       {collections.map((item) => (
         <RailLink

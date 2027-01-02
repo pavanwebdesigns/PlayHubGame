@@ -1,5 +1,6 @@
 'use client';
 
+import { GAMES_HOME } from '@/config/site';
 import { useState, useSyncExternalStore, type ComponentType } from 'react';
 import type { Dialog } from '@/components/ui/Dialog';
 import { buttonClass } from '@/components/ui/Button';
@@ -65,7 +66,7 @@ export function MyGames() {
           {favoritesRaw === null || favorites.length === 0 ? (
             <p className="text-ink">
               Games you save show up here.{' '}
-              <a href="/" className="text-play underline">
+              <a href={GAMES_HOME} className="text-play underline">
                 Start with today’s picks.
               </a>
             </p>
@@ -116,7 +117,7 @@ export function MyGames() {
           {recent.length === 0 ? (
             <p className="text-ink">
               Games you play show up here.{' '}
-              <a href="/" className="text-play underline">
+              <a href={GAMES_HOME} className="text-play underline">
                 Start with today’s picks.
               </a>
             </p>

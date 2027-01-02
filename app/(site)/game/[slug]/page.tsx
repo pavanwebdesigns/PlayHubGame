@@ -1,3 +1,4 @@
+import { GAMES_HOME } from '@/config/site';
 import { notFound } from 'next/navigation';
 import { GameCopy } from '@/components/game/GameCopy';
 import { GamePlay } from '@/components/game/GamePlay';
@@ -65,7 +66,7 @@ export default async function GamePage({
       <link rel="preconnect" href="https://img.gamepix.com" />
       <link rel="preconnect" href="https://play.gamepix.com" />
       <nav aria-label="Breadcrumb" className="mb-4 text-ink-muted">
-        <a href="/" className="inline-flex min-h-tap items-center">
+        <a href={GAMES_HOME} className="inline-flex min-h-tap items-center">
           Home
         </a>
         <span aria-hidden="true"> › </span>

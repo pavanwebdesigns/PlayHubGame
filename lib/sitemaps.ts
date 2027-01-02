@@ -1,3 +1,4 @@
+import { GAMES_HOME } from '@/config/site';
 import { visibleCollections } from '@/config/collections';
 import { HUB_SLUGS } from '@/config/taxonomy';
 import { contentUpdated, isIndexable } from '@/lib/content-gate';
@@ -17,7 +18,9 @@ export function sitemapSets(
   now: Date,
 ): { pages: SitemapUrl[]; categories: SitemapUrl[]; games: SitemapUrl[] } {
   const pages: SitemapUrl[] = [
-    { loc: absoluteUrl('/'), lastmod: contentUpdated('pages', 'home') },
+    // The start page is PlayHub Brain. Its other pages are in /brain/sitemap.xml.
+    { loc: absoluteUrl('/'), lastmod: null },
+    { loc: absoluteUrl(GAMES_HOME), lastmod: contentUpdated('pages', 'home') },
     { loc: absoluteUrl('/about/'), lastmod: null },
     { loc: absoluteUrl('/contact/'), lastmod: null },
     { loc: absoluteUrl('/privacy/'), lastmod: null },

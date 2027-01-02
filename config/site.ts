@@ -26,3 +26,6 @@ export function feedStartUrl(): string {
   url.searchParams.set('page', '1');
   return url.toString();
 }
+
+/** The home page of the free games. The start page of the domain belongs to PlayHub Brain, see scripts/add-brain.sh. */
+export const GAMES_HOME = '/free-games/';

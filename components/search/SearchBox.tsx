@@ -1,5 +1,6 @@
 'use client';
 
+import { GAMES_HOME } from '@/config/site';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Row } from '@/components/game/Row';
 import { useSiteIcons } from '@/components/icons/IconProvider';
@@ -214,7 +215,7 @@ export function SearchBox({
           {picks.length > 0 ? (
             <Row
               title="Today’s picks"
-              href="/"
+              href={GAMES_HOME}
               games={picks}
               source="todays_picks"
               previous={icons.previous}

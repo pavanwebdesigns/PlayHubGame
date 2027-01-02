@@ -1,5 +1,6 @@
 'use client';
 
+import { GAMES_HOME } from '@/config/site';
 import { useState, useSyncExternalStore, type ComponentType } from 'react';
 import { useSiteIcons } from '@/components/icons/IconProvider';
 import type { CategorySheet } from '@/components/layout/CategorySheet';
@@ -7,7 +8,7 @@ import type { CategorySheet } from '@/components/layout/CategorySheet';
 type NavLink = { href: string; label: string };
 
 const items = [
-  { id: 'home', href: '/', label: 'Home' },
+  { id: 'home', href: GAMES_HOME, label: 'Home' },
   { id: 'search', href: '/search/', label: 'Search' },
   { id: 'my-games', href: '/my-games/', label: 'My games' },
 ] as const;
@@ -46,7 +47,7 @@ export function BottomNav({
   const path = useSyncExternalStore(subscribePath, currentPath, () => '');
   const current =
     active ??
-    (path === '/'
+    (path === GAMES_HOME || path === '/'
       ? 'home'
       : path.startsWith('/search')
         ? 'search'
@@ -62,7 +63,7 @@ export function BottomNav({
         aria-label="Primary"
       >
         <a
-          href="/"
+          href={GAMES_HOME}
           aria-current={current === 'home' ? 'page' : undefined}
           className="flex min-h-tap flex-1 flex-col items-center justify-center gap-1 text-ui text-ink"
         >

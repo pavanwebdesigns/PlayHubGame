@@ -1,3 +1,4 @@
+import { GAMES_HOME } from '@/config/site';
 import { notFound } from 'next/navigation';
 import { GameListing } from '@/components/listing/GameListing';
 import { loadCurated } from '@/lib/catalog/load';
@@ -69,7 +70,7 @@ export default async function NewPage({
       base="/new"
       defaultSort="new"
       crumbs={[
-        { href: '/', label: 'Home' },
+        { href: GAMES_HOME, label: 'Home' },
         { href: '/new/', label: 'New games' },
       ]}
     />

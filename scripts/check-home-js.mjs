@@ -9,8 +9,9 @@ import { gzipSync } from 'node:zlib';
  * The analytics boot is not one of these scripts; it loads only after consent.
  * Pull requests still fail above this number. Push, schedule, and
  * workflow_dispatch only warn, because feed growth is not a code regression.
+ * Raised by 10 bytes on 2 Jan 2027 for the /free-games/ home links.
  */
-export const HOME_JS_BUDGET = 137_192;
+export const HOME_JS_BUDGET = 137_202;
 /** Measured on 2 Oct 2026. Growth past this needs a home-js: note in the PR. */
 export const HOME_JS_BASELINE = 134_029;
 export const HOME_JS_GROWTH = 5 * 1024;
